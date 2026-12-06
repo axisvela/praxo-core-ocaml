@@ -1,14 +1,15 @@
 opam-version: "2.0"
 name: "praxo-core"
-version: "0.12.0"
+version: "0.14.0"
 synopsis: "Embeddable native OCaml AI agent framework"
 description: """
-MIT-licensed native OCaml Core with agent execution, tools, memory,
+PRAXO-CORE (praxocore): MIT-licensed native OCaml Core with agent execution, tools, memory,
 checkpoints and provider transport seams. No bundled HTTP client.
 """
 maintainer: "hanhuiwen <hanhuiwen@axisvela.com>"
 authors: ["PRAXO-CORE contributors"]
 license: "MIT"
+tags: ["praxocore" "ai-agents" "agent-framework" "llm" "tool-calling" "human-in-the-loop" "checkpoints" "ocaml"]
 homepage: "https://axisvela.github.io/praxo-core/languages/ocaml/"
 doc: "https://axisvela.github.io/praxo-core/languages/ocaml/"
 bug-reports: "https://github.com/axisvela/praxo-core/issues"
