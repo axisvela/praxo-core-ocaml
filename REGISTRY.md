@@ -1,8 +1,8 @@
-# PRAXO-CORE OCaml 0.14.0
+# PRAXO-CORE OCaml 0.15.0
 
 PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed OCaml AI agent framework.
 
-Source version: `0.14.0` (from `VERSION`).
+Source version: `0.15.0` (from `VERSION`).
 opam package: `praxo-core`. Registry status: NOT published; publication pending.
 Source availability is not registry publication; staging alone does not establish opam availability.
 
@@ -20,9 +20,9 @@ opam install . --with-test
 
 Use `(libraries praxo-core)` and module `Praxo_core`.
 See `PROVENANCE.json` for source HEAD and actual input hashes;
-the canonical tag reference `ocaml/v0.14.0` does not certify packaged bytes.
+the canonical tag reference `ocaml/v0.15.0` does not certify packaged bytes.
 
-- [Canonical tag reference](https://github.com/axisvela/praxo-core/tree/ocaml/v0.14.0)
+- [Canonical tag reference](https://github.com/axisvela/praxo-core/tree/ocaml/v0.15.0)
 - [Split development repository](https://github.com/axisvela/praxo-core-ocaml)
 - [Documentation](https://axisvela.github.io/praxo-core/languages/ocaml/)
 - [Coding agents](https://axisvela.github.io/praxo-core/getting-started/coding-agents/)

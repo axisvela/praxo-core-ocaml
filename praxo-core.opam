@@ -1,6 +1,6 @@
 opam-version: "2.0"
 name: "praxo-core"
-version: "0.14.0"
+version: "0.15.0"
 synopsis: "Embeddable native OCaml AI agent framework"
 description: """
 PRAXO-CORE (praxocore): MIT-licensed native OCaml Core with agent execution, tools, memory,

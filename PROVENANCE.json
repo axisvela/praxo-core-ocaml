@@ -1,16 +1,16 @@
 {
   "canonical_repository": "https://github.com/axisvela/praxo-core",
-  "canonical_tag_commit": "312d1902e84ef9958f4ffb59b64ddbd3d1b3c1f5",
-  "canonical_tag_reference": "ocaml/v0.14.0",
+  "canonical_tag_commit": "9442d0b4c6f7eae427199129a23d43c73a2f222b",
+  "canonical_tag_reference": "ocaml/v0.15.0",
   "generator": "scripts/languages/ocaml/build_ocaml_package.py",
   "git_object_format": "sha1",
-  "head_commit": "4448f50e414b7605de8dd0b8cd9acd5ea2995962",
+  "head_commit": "625ec2df33693f0180606619a8faa6a6003e595c",
   "identity_note": "Tag and HEAD are references only; worktree_sha256 identifies each actual input, not tagged content.",
   "inputs": {
     "language/ocaml/CHANGELOG.md": {
-      "head_blob_oid": "20276245d0849a4804b00e7b621d4a543d041bba",
+      "head_blob_oid": "bcc00d9f023cfbc6a21ccf33ea542879f5ae412f",
       "matches_head": false,
-      "worktree_sha256": "b34f9fe9cd024f8f239235d44ece5e14d9dd80ddb864f9e6e0492ca9d6575d93"
+      "worktree_sha256": "5d05eb773c7b1596429f7e41ffb6cd71cb3b17659fc55e39adf55e14c312e29d"
     },
     "language/ocaml/LICENSE": {
       "head_blob_oid": "0282b364b0c4a7afc40b1e425660360f0fc7786c",
@@ -18,14 +18,14 @@
       "worktree_sha256": "59324f426bcbfe5c8952892695c43510d757b598143b62d615165291265b48d1"
     },
     "language/ocaml/VERSION": {
-      "head_blob_oid": "a803cc227fe6ff1fbb6dcfc2dde3e4ccc450257e",
-      "matches_head": false,
-      "worktree_sha256": "4337d69e5c4ad7696e749ffb28b5b798e3143ee5001da9b5c85ab52b7e30de2d"
-    },
-    "language/ocaml/api/0.14.0.txt": {
-      "head_blob_oid": "df07da31b3a0726236262285ecae9e69efb93ad2",
+      "head_blob_oid": "7092c7c46f861b506452f451f9d90597278243cb",
       "matches_head": true,
-      "worktree_sha256": "7981e5f774e06a483143ece86b5728d8f5de02c32d87283520ae5030774284ec"
+      "worktree_sha256": "2fc9ae7faacd9663396d87966e350743a2c53d61ad775d712783ffe08b4dfa6c"
+    },
+    "language/ocaml/api/0.15.0.txt": {
+      "head_blob_oid": "b25d5c0f363ce3e1321be6fa2ccd9b60c7d0ab79",
+      "matches_head": true,
+      "worktree_sha256": "3f8e4b89728a86a0afe635c66bbcee3aa371a23f34b997dc2c836fedbaff11e3"
     },
     "language/ocaml/src/praxo_agent.ml": {
       "head_blob_oid": "77477f2b1018ce50f197098574ece92c8432b30b",
@@ -38,9 +38,9 @@
       "worktree_sha256": "79ffdc79c462ee160e1580342a7b710c9a6f37983ed0fceffca91bd75996ee58"
     },
     "language/ocaml/src/praxo_candidate.ml": {
-      "head_blob_oid": "d34d41938efddee161522b37ba9fe54819b1e11a",
+      "head_blob_oid": "37a10c5ad58360008fd66ee4831a2062e4f40453",
       "matches_head": true,
-      "worktree_sha256": "bf880a42c934828c50690a6c6911b134bba973ffa905117d80ebf13b9686ec5f"
+      "worktree_sha256": "404d75377585f35c7926c70ccaa4bc89bdc44a6cf88af5eee82bade7c153940c"
     },
     "language/ocaml/src/praxo_candidate.mli": {
       "head_blob_oid": "ac246cf16bf090a088d63a5cc56914b5b00e5609",
@@ -128,9 +128,9 @@
       "worktree_sha256": "36ff73d1a15ceadcddbbe83abb961127088de52ab6ff94b5833554bb8b8ad37a"
     },
     "language/ocaml/src/praxo_types.ml": {
-      "head_blob_oid": "873ed084bb551a929b396fc5c4532cc50723847d",
+      "head_blob_oid": "9f19e60497a5ed393653ee7da02ab541e6361e18",
       "matches_head": false,
-      "worktree_sha256": "22f345bfc470b96d019d8c3b253f8ad0e1e9cee46fb022e5f3d5498c324d6833"
+      "worktree_sha256": "3d69e10f285cda3aec93ee335c779b4b47d62450c25d340623a50c97703069e6"
     },
     "language/ocaml/tests/praxo_adapter_tests.ml": {
       "head_blob_oid": "ed5824376e60fdd9d921fa57fe921e0c9f5638b6",
@@ -138,9 +138,9 @@
       "worktree_sha256": "7460ceb615505916f7478ef223b7fb467461342fdde333907498207f50e5b61d"
     },
     "language/ocaml/tests/praxo_tests.ml": {
-      "head_blob_oid": "39e52229b0c44e05f5e87578c6314dfc5ac94f07",
+      "head_blob_oid": "fa98ae6e8cdb37fe645230e025b254896752db57",
       "matches_head": false,
-      "worktree_sha256": "b5d796a75873f2d758dc0ddd50cc04e8a3a4b9b0a6e84351a4425909247a82bb"
+      "worktree_sha256": "1e985a802c2b019c27cf7db664391f720489f6d81d7e4d8e263adb020d1b4e0e"
     },
     "language/ocaml/tests/process_plugin.ml": {
       "head_blob_oid": "baf7fc05f582d2d42d3700845d8eccf467ec0a51",
@@ -218,5 +218,5 @@
       "worktree_sha256": "ff86dde8fe1bc89a304f10501fdc0357118ab9babf69648cc32e6ff03363e476"
     }
   },
-  "version": "0.14.0"
+  "version": "0.15.0"
 }
