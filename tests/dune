@@ -10,3 +10,11 @@
  (libraries praxo-core unix)
  (deps (source_tree spec) (source_tree tests))
  (action (run %{test} spec %{exe:process_plugin.exe})))
+
+(test
+ (name praxo_portable_shared_tests)
+ (modes byte)
+ (modules praxo_portable_shared_tests)
+ (libraries praxo-core unix)
+ (deps (source_tree spec))
+ (action (run %{test} spec/proposals/portable-config)))
