@@ -4,4 +4,8 @@
  (wrapped false)
  (modules praxo_types praxo_json praxo_toolcall praxo_schema praxo_manifest praxo_message praxo_provider_util praxo_openai praxo_anthropic praxo_gemini praxo_plugin praxo_runtime_text praxo_runtime praxo_middleware praxo_agent praxo_seams praxo_core praxo_candidate_contract praxo_candidate praxo_kelivela praxo_portable_shared_validation praxo_portable_shared_config)
  (private_modules praxo_types praxo_json praxo_toolcall praxo_schema praxo_manifest praxo_message praxo_provider_util praxo_openai praxo_anthropic praxo_gemini praxo_plugin praxo_runtime_text praxo_runtime praxo_middleware praxo_agent praxo_seams praxo_candidate_contract)
+ (flags (:standard -g))
+ (foreign_stubs
+  (language c)
+  (names praxo_plugin_io_stubs))
  (libraries unix))

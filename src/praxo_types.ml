@@ -21,7 +21,7 @@ exception Schema_error of string
 exception Toolcall_error of string
 
 let spec_version = "0.3.0"
-let sdk_version = "0.17.0"
+let sdk_version = "0.18.0"
 
 let stream_kinds = ["values"; "updates"; "messages"; "tasks"; "debug"; "checkpoint"]
 let max_json = 1048576
@@ -49,7 +49,12 @@ type core_message = {
   message_tool_id : string option;
 }
 
-type core_tool_spec = { spec_name : string; spec_description : string }
+type core_tool_spec = {
+  spec_name : string;
+  spec_description : string;
+  spec_parameters : json;
+  spec_risk : string;
+}
 type usage = { input_tokens : int; output_tokens : int }
 type request = { request_messages : core_message list; request_tools : core_tool_spec list }
 type response = { response_message : core_message; response_usage : usage }
@@ -97,6 +102,8 @@ type structured_output = {
 type tool = {
   tool_name : string;
   tool_description : string;
+  tool_parameters : json option;
+  tool_risk : string option;
   tool_invoke : json -> json;
 }
 type model = {

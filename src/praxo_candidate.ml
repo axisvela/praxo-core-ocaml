@@ -2,7 +2,7 @@ open Praxo_core
 
 include Praxo_candidate_contract
 
-let candidate_version = "0.17.0"
+let candidate_version = "0.18.0"
 let target_spec_version = "0.3.0"
 let released_spec_version = "0.3.0"
 
@@ -271,8 +271,7 @@ let execute candidate effective scope session prompt =
          let specs =
            List.filter (fun tool -> List.mem tool.tool_name scope) tools in
          let specs =
-           List.map (fun tool ->
-             tool_spec_make tool.tool_name tool.tool_description) specs in
+           List.map tool_spec specs in
          match effective.agent_tool_selection with
          | None -> specs
          | Some selection -> select_tools selection specs

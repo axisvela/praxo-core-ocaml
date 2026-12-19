@@ -1,16 +1,16 @@
 {
   "canonical_repository": "https://github.com/axisvela/praxo-core",
-  "canonical_tag_commit": "82011420d732a0e92efc7fe33250987542339308",
-  "canonical_tag_reference": "ocaml/v0.17.0",
+  "canonical_tag_commit": "044395b806646e1a5f5b16caa68ce9fa4d32d47a",
+  "canonical_tag_reference": "ocaml/v0.18.0",
   "generator": "scripts/languages/ocaml/build_ocaml_package.py",
   "git_object_format": "sha1",
-  "head_commit": "76f795373e562f2e7da647613dd7500a3869ab71",
+  "head_commit": "044395b806646e1a5f5b16caa68ce9fa4d32d47a",
   "identity_note": "Tag and HEAD are references only; worktree_sha256 identifies each actual input, not tagged content.",
   "inputs": {
     "language/ocaml/CHANGELOG.md": {
-      "head_blob_oid": "c4ee8012ed0bbfb5c9c57596d310f415290bbb16",
-      "matches_head": false,
-      "worktree_sha256": "3462626397c00efba9207411e530dc5db6ec2b1588fc11869ed2a11bc4a7229c"
+      "head_blob_oid": "f740079dd43322a5200c72458102af0278ea320e",
+      "matches_head": true,
+      "worktree_sha256": "2ed50a1944e4cbe33b0d538e5fb4f73cae0116dde1c4f9dd8d7fb5d9e3c6e877"
     },
     "language/ocaml/LICENSE": {
       "head_blob_oid": "0282b364b0c4a7afc40b1e425660360f0fc7786c",
@@ -18,39 +18,39 @@
       "worktree_sha256": "59324f426bcbfe5c8952892695c43510d757b598143b62d615165291265b48d1"
     },
     "language/ocaml/VERSION": {
-      "head_blob_oid": "07feb8234926c75235d2687e1f26614d2baf0c6c",
+      "head_blob_oid": "47d04a528837ea50434734bd7cca947d47c4e012",
       "matches_head": true,
-      "worktree_sha256": "95b140343f0dd7ab0b82e8bdc8ff333a06dea5d740f30065935297225709c1b6"
+      "worktree_sha256": "42c1bbba49e2d3db8e5b644c0f490b3a50af11a2a44673d89c9d372112ccad7f"
     },
-    "language/ocaml/api/0.17.0.txt": {
-      "head_blob_oid": "33c743d3ac1d04adc3074a27e0189cdfcf036179",
-      "matches_head": false,
-      "worktree_sha256": "cb2586d9b653ab846d69174a3eef4e6649aa4901775730f9d303e7bc0536cc56"
+    "language/ocaml/api/0.18.0.txt": {
+      "head_blob_oid": "13eef6be302ad2c452e320b6a7f4259617b97e34",
+      "matches_head": true,
+      "worktree_sha256": "f5ae05417c26df83317cfaf811e5646c42126190feafaf76459bcc503cbcc928"
     },
     "language/ocaml/src/experimental/praxo_portable_shared_config.ml": {
       "head_blob_oid": "9fd551f880cf4b852a841c0f1277fb7a1d6c82e9",
-      "matches_head": false,
-      "worktree_sha256": "344c582db7eb18102cdca3fa07a630d5b31e8df2d398e28ca07ba38e02b4e874"
+      "matches_head": true,
+      "worktree_sha256": "dce2af6a87833a452ba7ecad05b6a166ded51e20db3ae2362a9a1d744c215bfc"
     },
     "language/ocaml/src/experimental/praxo_portable_shared_validation.ml": {
       "head_blob_oid": "0c19ae67218cbb1a9396600bdb29c57bd8fd9cbd",
-      "matches_head": false,
-      "worktree_sha256": "cc701462f9486b6291e58da51bd66c08368b73a33e2ead4a947f490d134da6ac"
+      "matches_head": true,
+      "worktree_sha256": "7fe3fecfade2f5bd1f59cefbdb7f1b9ae58622073a31c983150c41b218bdb85b"
     },
     "language/ocaml/src/praxo_agent.ml": {
-      "head_blob_oid": "77477f2b1018ce50f197098574ece92c8432b30b",
+      "head_blob_oid": "08bdf901affd9a22f0a02b183e87c6e09473f277",
       "matches_head": true,
-      "worktree_sha256": "1b6c9934dde0e0bd3ada90d5c157895cbbe51e3d79b3f3991dfdfe09eb22d36b"
+      "worktree_sha256": "4a96a57c072c2b546e758da3115527f72c41e27a17317627223922e6f785092b"
     },
     "language/ocaml/src/praxo_anthropic.ml": {
-      "head_blob_oid": "7541b8981ab3882becc397889e3d4601eff924f3",
+      "head_blob_oid": "ff4bdec56d82880f83d7cc62398e850db53f814c",
       "matches_head": true,
-      "worktree_sha256": "79ffdc79c462ee160e1580342a7b710c9a6f37983ed0fceffca91bd75996ee58"
+      "worktree_sha256": "7a0028cfd93a315842a542f236a9f4bb3f51c5cf6954d4a7c65cad66875e093c"
     },
     "language/ocaml/src/praxo_candidate.ml": {
-      "head_blob_oid": "141970ca2267cb491e51d5ec6540ef78fa71e9d2",
-      "matches_head": false,
-      "worktree_sha256": "3ab0887fdcf6a2aa052882cf2a3792b62d068179b82088cc30a5d9a65e381cce"
+      "head_blob_oid": "68b2ca653e45eab5c0fd7b7175cf4b1cb3da5e0d",
+      "matches_head": true,
+      "worktree_sha256": "dc10d9fea71330fc541999f57bb0abe231633011e29efc3e286cc49fb9911311"
     },
     "language/ocaml/src/praxo_candidate.mli": {
       "head_blob_oid": "ac246cf16bf090a088d63a5cc56914b5b00e5609",
@@ -68,14 +68,14 @@
       "worktree_sha256": "013004e15a2383c3f0aa0db0342ff4d0fe39c78fc48dd7a2a25df48732cc23f3"
     },
     "language/ocaml/src/praxo_core.mli": {
-      "head_blob_oid": "51c510152ddff3c711879412293d680d7c1107d4",
+      "head_blob_oid": "2c61108486a2483f1655d2e02d4843258357dab1",
       "matches_head": true,
-      "worktree_sha256": "4cc3b9de97d43dd68d18e81921c9cab3e410bfb1e53ab308ce8f784532acda34"
+      "worktree_sha256": "31b6bde110f3da7614aa8c3774568794dca95185c694f4e1681717006d3cf58f"
     },
     "language/ocaml/src/praxo_gemini.ml": {
-      "head_blob_oid": "def1dbe58f3a6ca7347c25f17d395f84edacbd6f",
+      "head_blob_oid": "5e2121dc9302224aea7fed8d1b7b634bcff07c07",
       "matches_head": true,
-      "worktree_sha256": "b60c8c58a2f216268234cc714758681ec13e9c0ac7424c520aea4122df222a9e"
+      "worktree_sha256": "d12a5b732444fe65ba494f031f8c19534cec7f1bf544f2c18acb93f57ad80a5c"
     },
     "language/ocaml/src/praxo_json.ml": {
       "head_blob_oid": "14d4c528480c2a389fb7b2b9ab6d79a2714dc2c9",
@@ -84,8 +84,8 @@
     },
     "language/ocaml/src/praxo_kelivela.ml": {
       "head_blob_oid": "5fcf8aa337954f87ee862de6db911026348b1750",
-      "matches_head": false,
-      "worktree_sha256": "40d9b983cea149a30d618c4737c927172b508ea8a83a4734ae96488ecc9d7c24"
+      "matches_head": true,
+      "worktree_sha256": "313ecbceb1e18adce4926074e7c06c7042ff569cb81456d685c0c4f0f0decebb"
     },
     "language/ocaml/src/praxo_manifest.ml": {
       "head_blob_oid": "778368171aec83218b9839f36a40b84660c9e4a2",
@@ -93,24 +93,29 @@
       "worktree_sha256": "b5347d942a83a5ef02279dd89884a7d7c51041d81850d903aa8e3cebfb4e2591"
     },
     "language/ocaml/src/praxo_message.ml": {
-      "head_blob_oid": "44254ae4f148f19e1b5350c309077569ba1aba76",
+      "head_blob_oid": "d8f94fd58a9b51676f86ed9ea5ab820eeac193cb",
       "matches_head": true,
-      "worktree_sha256": "9c296529b4d9bc260b61e57deecf8f9c934c975a83fd73852dbbb9bdfbcd032d"
+      "worktree_sha256": "dcbd460015f8dbd5e3a8d8b5b9c79c4cb5f9cef68cc825ced616b1ad705b858f"
     },
     "language/ocaml/src/praxo_middleware.ml": {
-      "head_blob_oid": "40242d4f327d01dc7796e6ef66488abe7726beb5",
+      "head_blob_oid": "79d500543d5bb9d3f6ef3311541bdede908b6039",
       "matches_head": true,
-      "worktree_sha256": "1a57884f755442bd1ef55fee94ba81557009833569c1b2c1dc24fa69add2a2d2"
+      "worktree_sha256": "d93328ad4a7c2fc3b8aa078a32d158c457c4ff0047905aff315ce98873b2c35e"
     },
     "language/ocaml/src/praxo_openai.ml": {
-      "head_blob_oid": "50929a354771072ad800d51ffddff56de00df3ec",
+      "head_blob_oid": "0430c2f06c8d756ee38acad932235ffb0f11798f",
       "matches_head": true,
-      "worktree_sha256": "2bf4a2854bc5f1b19feba606034b4217cf7a78c3c4762f114972c326099b5092"
+      "worktree_sha256": "239d39bab03f7cced933b1e9c70f69e7d22f48bb33511ad42eb95a9cf0dc5a6e"
     },
     "language/ocaml/src/praxo_plugin.ml": {
-      "head_blob_oid": "c7f244b4a99f98acf881ad406ace70e46dc8d06f",
-      "matches_head": false,
-      "worktree_sha256": "c24243dfde44a8c69601525521fe990e6eae279f42b4be079fff9d92c16b1ee6"
+      "head_blob_oid": "938c990f5dd8d395a17823f2f787014a45328514",
+      "matches_head": true,
+      "worktree_sha256": "d4e1e14dd9f44cb3b7880eae547a9a471b40a60d6d5a7aab418a3fa69d5b3053"
+    },
+    "language/ocaml/src/praxo_plugin_io_stubs.c": {
+      "head_blob_oid": "ee6c6ee3cf32e1f9e664c70f02a6871ac3c04df2",
+      "matches_head": true,
+      "worktree_sha256": "9e62c72e2b0fd4dc61e094f20351e4930af5e532b4c140e0e1099fbef867f691"
     },
     "language/ocaml/src/praxo_provider_util.ml": {
       "head_blob_oid": "9f605d7ef120befe577e3888738e70c5c675ec79",
@@ -119,23 +124,23 @@
     },
     "language/ocaml/src/praxo_runtime.ml": {
       "head_blob_oid": "4451ad0a36d3d72f7b0cc6b7072ec98445188958",
-      "matches_head": false,
-      "worktree_sha256": "8c96dd466a38ec0b1c377cae25d4b75fec8ebaa4a8bb51fd6fe10948239ef4c9"
+      "matches_head": true,
+      "worktree_sha256": "837732b32ddc339fc0c47dc39f75afeceb408c55bc39b8b1005fa1cd0a7daf70"
     },
     "language/ocaml/src/praxo_runtime_text.ml": {
       "head_blob_oid": "545fe770315a49e93c9b225ec8c64d7f875a6541",
-      "matches_head": false,
-      "worktree_sha256": "6f40a97423b58e3058cd754393efea0af95adc48142c4c70d9f9bc4577c4927e"
+      "matches_head": true,
+      "worktree_sha256": "804c2bf1850eee6ce30bb01264371666bb30f99a0fa9296f0d9f23ad21c40682"
     },
     "language/ocaml/src/praxo_schema.ml": {
-      "head_blob_oid": "d7925abdd1f3c2ee887c4f44869d509f9e653f34",
+      "head_blob_oid": "aedbbcb645db577339b8866bf4ee0c4b8dc827df",
       "matches_head": true,
-      "worktree_sha256": "6f0d2046975174d0a2a1ec213a148342129292559ee71d4491e6a0f8a0133c94"
+      "worktree_sha256": "47a3fb6f3a27d0202c91364997eb3aa5ebc198024c4e5a8a2cf6bf4c36299875"
     },
     "language/ocaml/src/praxo_seams.ml": {
       "head_blob_oid": "493229adb8ea9c033fa9ceb1a5636f62af3befa0",
-      "matches_head": false,
-      "worktree_sha256": "8639878fae6f362c2d430aa983e11f36fc2e0d4d118a1602a566291cb3fe5823"
+      "matches_head": true,
+      "worktree_sha256": "a44a5a858d96604e35504008b1f5fefa97a66100343ff26de65edf5e99d09cc1"
     },
     "language/ocaml/src/praxo_toolcall.ml": {
       "head_blob_oid": "ebf1136f5dccab7f45b23f59c1f65dd37919ec2c",
@@ -143,154 +148,159 @@
       "worktree_sha256": "36ff73d1a15ceadcddbbe83abb961127088de52ab6ff94b5833554bb8b8ad37a"
     },
     "language/ocaml/src/praxo_types.ml": {
-      "head_blob_oid": "b39e0345c99d8a858bd72d52ba5ff884a9f0a986",
-      "matches_head": false,
-      "worktree_sha256": "cddf791987f321c3ccf8b68f8dbfc27fd7b8b0697fcf6761f9d60017564b5ca8"
+      "head_blob_oid": "51318fed7a82379c2bebdcf19e83f14670a5e4f1",
+      "matches_head": true,
+      "worktree_sha256": "db16e5a801b49a5e12d5df008cca3642e9f7827e7de7ea6b39055df567a91a79"
+    },
+    "language/ocaml/tests/plugin_pipe.ml": {
+      "head_blob_oid": "8a353f7cf1849b467ab743afa50dc702e6d0906f",
+      "matches_head": true,
+      "worktree_sha256": "aae7f50ed6cfa9ca549c1a6389a03c7c05dbd573ed5ec487a6df8f36f7173364"
     },
     "language/ocaml/tests/praxo_adapter_tests.ml": {
-      "head_blob_oid": "ed5824376e60fdd9d921fa57fe921e0c9f5638b6",
-      "matches_head": false,
-      "worktree_sha256": "7460ceb615505916f7478ef223b7fb467461342fdde333907498207f50e5b61d"
+      "head_blob_oid": "2ccb80ef6883a776f7cc094ae9e3f36a8842ad46",
+      "matches_head": true,
+      "worktree_sha256": "d639255a4c7218c41b7c70eee61cf0451e92024a1507ade3311af8a43bfeecf5"
     },
     "language/ocaml/tests/praxo_portable_shared_tests.ml": {
       "head_blob_oid": "66d6be2b5ac301487ba0672989af53506e5e5d60",
-      "matches_head": false,
-      "worktree_sha256": "f3fb91ca8fe7e8853daab9fdd9b53c475946601553b5e1650c51c6e798f71955"
+      "matches_head": true,
+      "worktree_sha256": "6a3417c9e7dacf558c3de49068c45be8564f8a7ddd7c64f55ed02c23478c6c11"
     },
     "language/ocaml/tests/praxo_tests.ml": {
-      "head_blob_oid": "81672105aaec2ec69cb74d6a2d38b21e8ab2ca5d",
-      "matches_head": false,
-      "worktree_sha256": "263d8a53b053baa5880d949f3c3253fefb4ce7e1d743ea3b0b73e0018306d6bb"
+      "head_blob_oid": "bfffe3606376f830e0be60835f610017af4e925b",
+      "matches_head": true,
+      "worktree_sha256": "ea0639dc429ce975fc514be8d546031b08d4e3ec9221a803354e93a4879aecb4"
     },
     "language/ocaml/tests/process_plugin.ml": {
-      "head_blob_oid": "baf7fc05f582d2d42d3700845d8eccf467ec0a51",
+      "head_blob_oid": "839963e0b60afb80135cd9f559b5a4ef6fd87a91",
       "matches_head": true,
-      "worktree_sha256": "caac02854b4e180f0719a6c39839b6ce032d56a5a1c0d7d13dbfe9a5bff566f0"
+      "worktree_sha256": "4f36cf2683626b2579ce8255e10ed2543bc8b846aecddd2b930ca202ec70c00b"
     },
     "scripts/languages/ocaml/README.md": {
-      "head_blob_oid": "a464531c4f5668e23097d804a83875885953752e",
+      "head_blob_oid": "8d29ec6c3c07929456301d4522be5485f5ead5cf",
       "matches_head": true,
-      "worktree_sha256": "7e295b66fb8cfac336b3c418b988c491e8002fb44e0a75355e3a384b1bfaf5d2"
+      "worktree_sha256": "69c548dba7e6c8b27b0ab3b436b20082694c691081b92aa61691f8e47d2ab42a"
     },
     "scripts/languages/ocaml/build_ocaml_package.py": {
-      "head_blob_oid": "d681b1d88524bddebe2e5c797c4e87d1731c97a0",
-      "matches_head": false,
-      "worktree_sha256": "35dc076a60988f44ececa9891a5e7364c181c791d9c00d293398a42bbe52f707"
+      "head_blob_oid": "32cfed36acc2a644813c901adb449c746df17f38",
+      "matches_head": true,
+      "worktree_sha256": "ef9470f0365082196ee5be0140a486dae6d3a8211f928be58d9c98593b63273c"
     },
     "spec/proposals/portable-config/README.md": {
       "head_blob_oid": "829cc71a26d52c777a5c591ef5ceb724b6634d76",
-      "matches_head": false,
-      "worktree_sha256": "12699df9939eb9e36f5c142e96be70458eeca58173227f28482b96a86026166d"
+      "matches_head": true,
+      "worktree_sha256": "d155ec7b12970d552cca1568cf6834eb0019f64b6ae4dd918b7205c46ac8d591"
     },
     "spec/proposals/portable-config/example.catalog-read.json": {
       "head_blob_oid": "5e8a9865a4e51807bad5e5f056c81593c15b77a7",
-      "matches_head": false,
-      "worktree_sha256": "32cb5da769c13fa00ef1a8125711be72cf10507c4624bf3c65e9ab73fa9b0a88"
+      "matches_head": true,
+      "worktree_sha256": "562374ef7fa3674f5215a20ef6fb09e4bebdfea0b8afdc0a16783fb8bf058d23"
     },
     "spec/proposals/portable-config/fixtures/manifest.json": {
       "head_blob_oid": "059ad86c7f112891a98f6b390580087ebe730ef5",
-      "matches_head": false,
-      "worktree_sha256": "a14580b719a2539813738ee043d57e13b5d1730ba21c556ad7fd1871448016b2"
+      "matches_head": true,
+      "worktree_sha256": "98f84dbf87a80c013fda0f0b5938f12d9064a7008c56998e773ad66f4f92c434"
     },
     "spec/proposals/portable-config/fixtures/manifest.schema.json": {
       "head_blob_oid": "2c00e1e81ba704f831fde7e853eefdb5d4f15a8b",
-      "matches_head": false,
-      "worktree_sha256": "9774b686e06eb9f817f5ca54580e83b3dfb6cb2fad0848fc13eeb411e4528bd0"
+      "matches_head": true,
+      "worktree_sha256": "21f9fc553729abcddf118f48a4ab7b83bb4bf4fb5d039b43cdac6d934c5bbfba"
     },
     "spec/proposals/portable-config/invalid/bad-contract-version.json": {
       "head_blob_oid": "c509bb0f3c37e3873d918818d9c95224103cfc60",
-      "matches_head": false,
-      "worktree_sha256": "98e23b268966a44947154761d801930f941420fe8a4d9248947c52d0d110c172"
+      "matches_head": true,
+      "worktree_sha256": "adc42a857dfcab306924f24c141c3cfb0ad775f9e3ab5ce229362b2e044d0f01"
     },
     "spec/proposals/portable-config/invalid/bool-as-int.json": {
       "head_blob_oid": "ff3e93ab045d110389af4e3a47259d96201952d7",
-      "matches_head": false,
-      "worktree_sha256": "b943f95e0076cdef709a59f07c16fbc3082e5624fbae8dfc57abb2e2ce0b2532"
+      "matches_head": true,
+      "worktree_sha256": "ef2347643cd0f369b658eba80c9fc51795d384979b7307a56b476ed6a8708890"
     },
     "spec/proposals/portable-config/invalid/credentials-empty.json": {
       "head_blob_oid": "a6edddb8b076e05b0462519f697cb2f992b7fac1",
-      "matches_head": false,
-      "worktree_sha256": "de066d88bf70a8eaad32200efe1d0934d0dd71e379c21234bdbba757284bfc6e"
+      "matches_head": true,
+      "worktree_sha256": "cc5c1942cd2572cb3ebbd8e9e054d91934dfeab78b28ae1f007df81e1f6edfd3"
     },
     "spec/proposals/portable-config/invalid/duplicate-extension-id.json": {
       "head_blob_oid": "35da16b215ebf3f865d48a30e20c770e8b7d69df",
-      "matches_head": false,
-      "worktree_sha256": "b911b9eaeb9eae85e54f4c75eac2493774c0fd0bacc2109cd8d74060f3b23189"
+      "matches_head": true,
+      "worktree_sha256": "7559eb2d6f8403823bab25c8daf971fe2c40775a9b75f0a7023c1fe2c3573111"
     },
     "spec/proposals/portable-config/invalid/extension-config-not-object.json": {
       "head_blob_oid": "647a167c931099b844c9d971dc07ce26fb2b82e9",
-      "matches_head": false,
-      "worktree_sha256": "93adfcc74d8ffcf2a507f4fb2b9565fc4536d1b89583da5965ea8bcff431a8fd"
+      "matches_head": true,
+      "worktree_sha256": "7472b02223e49c6179551f33c6f9cb4e15629649703d066721e70193ace87299"
     },
     "spec/proposals/portable-config/invalid/extension-null-config.json": {
       "head_blob_oid": "dbae492a0f92aea6ef579155dbeb1fb2e19f56de",
-      "matches_head": false,
-      "worktree_sha256": "02e3bcdd4d5e3ff91ec7782eba68f6dd026e6d8f88aab60c506479fb06b55565"
+      "matches_head": true,
+      "worktree_sha256": "2100b2af03454467568f95be6b9fc4fa49544397ab31f7b925ea7ee7da1f1e5c"
     },
     "spec/proposals/portable-config/invalid/extension-required-not-bool.json": {
       "head_blob_oid": "b4e01ca3ae2baef89bc0cd55971f5792df84c72e",
-      "matches_head": false,
-      "worktree_sha256": "02c4328b1a9bacc1d2692519d27dd1c090f42bd592958f5099559d1066ce68a7"
+      "matches_head": true,
+      "worktree_sha256": "1e931ccd56c8ec351816e769623676a99dbb5de057f3e5cba58e7e9d6cc3e0fc"
     },
     "spec/proposals/portable-config/invalid/inline-secret.json": {
       "head_blob_oid": "fa300782fd5e5022697f03d23512bb2912d8cdc3",
-      "matches_head": false,
-      "worktree_sha256": "0444ee368968d3631cba7a45dd809af7552e2fb524b8a5ee7abd3a8c0ff211ab"
+      "matches_head": true,
+      "worktree_sha256": "bbd8a245ab68d28e57686e7d486b88e9d007cee5f1a232aa6188fd890e49a1c4"
     },
     "spec/proposals/portable-config/invalid/malformed-extension-id.json": {
       "head_blob_oid": "c0931611beea2ee16cceacabeb0bdf2c0d1b2070",
-      "matches_head": false,
-      "worktree_sha256": "a5532df7aa53ee976b6155d508461616b3c0cab39cb0eb4a833d898a75843ace"
+      "matches_head": true,
+      "worktree_sha256": "83c36c271b8664d1d60c378d2991402d0856151141f9d9964953b6bf9bba8b57"
     },
     "spec/proposals/portable-config/invalid/missing-tool-scope.json": {
       "head_blob_oid": "1f75e8adaeb93332cee675cbaef753c830f14fe5",
-      "matches_head": false,
-      "worktree_sha256": "e3427fcc9474d1ae74b70ba32d8fb926f6736c97314c566c06d624354c34d0cf"
+      "matches_head": true,
+      "worktree_sha256": "a6d34ca836480465d8594642f724b27297b50a73ccf57d6565004205eb2016cb"
     },
     "spec/proposals/portable-config/invalid/named-without-names.json": {
       "head_blob_oid": "a956bdc12911e48af77eb6a887ac32c76c2528cd",
-      "matches_head": false,
-      "worktree_sha256": "5a3b372e231d11d14aa101a3eb4590d0680e781fcfd7176aad3d27db0a60581c"
+      "matches_head": true,
+      "worktree_sha256": "b14397e753862e54f8d2f3c0e8aae0c39cd624e80053f5bb76e2995912398d67"
     },
     "spec/proposals/portable-config/invalid/names-with-none.json": {
       "head_blob_oid": "5d6101b41be6546d38034d3042dcfc6bc4214714",
-      "matches_head": false,
-      "worktree_sha256": "f9ca064c214a9445a865bb57cc21d28994bc8444d02150c7a796a17ff6e74ee4"
+      "matches_head": true,
+      "worktree_sha256": "80ba94f154f72813f5f1a0a3f0f1c700aa30cd7bc73bef17d542bbdb4f7d73b9"
     },
     "spec/proposals/portable-config/invalid/negative-timeout.json": {
       "head_blob_oid": "aff6d3d418a4d60e570138713fe540433b7691bc",
-      "matches_head": false,
-      "worktree_sha256": "751f90c8adc524a1affe3bfd18691c1dc1bed94b703c2afec861739b50a0d661"
+      "matches_head": true,
+      "worktree_sha256": "5a68cbdeb14154b79395840d44873f5cf85f0409b5e9832bd304a62796e504a3"
     },
     "spec/proposals/portable-config/invalid/null-field.json": {
       "head_blob_oid": "02da9a6c44e526e1427b862877f69ca156ca6809",
-      "matches_head": false,
-      "worktree_sha256": "abadd825d6d41f3defef41bb8846ffbda2baf4299a7427650eac0b6ce03d7ff8"
+      "matches_head": true,
+      "worktree_sha256": "61a9b896ce883adf5dbd1a51b376899c35887c795f329206362f958bb1ccec82"
     },
     "spec/proposals/portable-config/invalid/number-overflow.json": {
       "head_blob_oid": "d222c81d3667ed47e398408d121b4894c21f74cc",
-      "matches_head": false,
-      "worktree_sha256": "31aff5fe05ea3285fd890b7308387f53512fb1a9820049ebb88268a4abef5c87"
+      "matches_head": true,
+      "worktree_sha256": "4bc7b0a7b7be8a1cd4494ed0f424f189ec517e73deacade9ed4f25578705140f"
     },
     "spec/proposals/portable-config/invalid/unknown-field.json": {
       "head_blob_oid": "15845440cebaf13cbddbd30ba26de4a4944b066b",
-      "matches_head": false,
-      "worktree_sha256": "1d7b081b352fea9cab2733d91d00fd8274732b8cf9d3019b90d746970e0f31f2"
+      "matches_head": true,
+      "worktree_sha256": "6bc3c25059a8c221b2a269230350103a5da29e13e78852c647bb2ab184d85804"
     },
     "spec/proposals/portable-config/invalid/zero-maxsteps.json": {
       "head_blob_oid": "89946fc7d8bee27ab0ebde8b8c3c25451f50ddef",
-      "matches_head": false,
-      "worktree_sha256": "e48539d9aa9cc2f9aa3093ddb90304d901b7c38fb900458d877589d5fd79c30e"
+      "matches_head": true,
+      "worktree_sha256": "1d36f67b1c44837d4ecf3b3eed546d8a737d8b9860d9d885abc8698f42900c7b"
     },
     "spec/proposals/portable-config/parse/duplicate-key.json": {
       "head_blob_oid": "0f34cacf13e8b964703b039af4c765e5cfc8b73a",
-      "matches_head": false,
-      "worktree_sha256": "865af6d3df6fb1131ce11ee93064da1bb400ab6bf315bece21b745960da7c4bb"
+      "matches_head": true,
+      "worktree_sha256": "61ca57dc4d396a9204f05c2ccd05e85822e7543f1d3d6791ae5ba090197dfc01"
     },
     "spec/proposals/portable-config/parse/invalid-json.json": {
       "head_blob_oid": "8627afa9e1477096b0c425306acade21e5805758",
-      "matches_head": false,
-      "worktree_sha256": "7d4d0246b82c1cb1da8c90362c4afd619397447e99e943dbf3b4ad96c50c65f8"
+      "matches_head": true,
+      "worktree_sha256": "6b8e9f4ecc7584a3c8e1897110e7aab965661920d94bbd38bbccbcc6a2ba5df2"
     },
     "spec/proposals/portable-config/parse/invalid-utf8.json": {
       "head_blob_oid": "f6d586414dfb3aabc0b7018c54ca50171d95950e",
@@ -299,134 +309,134 @@
     },
     "spec/proposals/portable-config/parse/nonfinite.json": {
       "head_blob_oid": "c40bac75562fbf57391025fbdc1cf1c2e7839a3e",
-      "matches_head": false,
-      "worktree_sha256": "5154db87e7661cc5114495b76a4e99e2d70dae6bc91b39fb0c32ee9d1e9badb7"
+      "matches_head": true,
+      "worktree_sha256": "b6641025e0b186fdc4f39c574f6ebe24c19ac8f7a825e42146cc4299dd7f2901"
     },
     "spec/proposals/portable-config/parse/not-object.json": {
       "head_blob_oid": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
-      "matches_head": false,
-      "worktree_sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+      "matches_head": true,
+      "worktree_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     "spec/proposals/portable-config/parse/trailing-data.json": {
       "head_blob_oid": "eb50ef5e3cbebf90643e645c66b46cc55c91f56a",
-      "matches_head": false,
-      "worktree_sha256": "9ddff0a60db8aed7b493e298254177fc4fdc8972a474bd310e80688939e0fb34"
+      "matches_head": true,
+      "worktree_sha256": "e50e22685190ad8f181db7ba3c9306b1c85f12915f7f7c9c66db04ca4cdd9942"
     },
     "spec/proposals/portable-config/semantics/binding-looks-like-url.json": {
       "head_blob_oid": "4b12c4caa5c28a34db0247897c0992e8c01426b7",
-      "matches_head": false,
-      "worktree_sha256": "f852e1fc3734d4dd26140011d568b5c3719aa7d8786e6a4954d5d10f3998f937"
+      "matches_head": true,
+      "worktree_sha256": "0bf1e814f4ec195b834cdb0eb87a43557a40bd91412f3b14d3a05b2be4cadf2a"
     },
     "spec/proposals/portable-config/semantics/duplicate-tool.json": {
       "head_blob_oid": "5a7fe95c91162576d1bc9395c863ede1d9139688",
-      "matches_head": false,
-      "worktree_sha256": "eab9e954e8fe336eb67e2d710592407e0c3e7ddf6d01b85794171f0c8a661e81"
+      "matches_head": true,
+      "worktree_sha256": "e2c19c14d5ea3d0ee2a5136669ba254c691204c78450e9644dd3a513e65b43cf"
     },
     "spec/proposals/portable-config/semantics/missing-policy.json": {
       "head_blob_oid": "6812ffcecfb66f706d6c1879ea063f23cb0079fb",
-      "matches_head": false,
-      "worktree_sha256": "f110358af3c4fc12b14b9c7ebc78cabc7da1a0f69112e8bcc6852a561f8511b8"
+      "matches_head": true,
+      "worktree_sha256": "aeedef1add48a483b4d7879253e180142ef2d7f035a692d0b76053f622dcff89"
     },
     "spec/proposals/portable-config/semantics/named-undeclared-tool.json": {
       "head_blob_oid": "612dbf5b3b5484060a620262274e51baa33aefb6",
-      "matches_head": false,
-      "worktree_sha256": "31ac7ecfab2bebf74bc12b5903f83c1c535e15895a03c78ca64ccd112817110a"
+      "matches_head": true,
+      "worktree_sha256": "aa4784897a4afce957a978fce7b09909b05c30690a970a0c4abd2cce4ede999c"
     },
     "spec/proposals/portable-config/semantics/no-policy.json": {
       "head_blob_oid": "567e4d02d8a7c4908bcfb54cefce53e1d1dd28f7",
-      "matches_head": false,
-      "worktree_sha256": "68ca801ddd668f9e8d0e114eae4465ed259b778f6f4f6315897a4e16481cebca"
+      "matches_head": true,
+      "worktree_sha256": "f58245dda8f697c0bbaf51b3b21d61eabd2af2b22077800db39964612c19fe3b"
     },
     "spec/proposals/portable-config/strict-numeric/manifest.json": {
       "head_blob_oid": "06cb2f0166cbb12a7c47bfb62cc6a5a09ea07130",
-      "matches_head": false,
-      "worktree_sha256": "ef88ef2bd48658359f4a4b8464831386babf4e094914a98c709b2050444d43da"
+      "matches_head": true,
+      "worktree_sha256": "42f8bbf6291492ac3aa9c4c04fd3cf3903d5cee5b925792b5dafa3749ee53f0a"
     },
     "spec/proposals/portable-config/strict-numeric/negative-overflow.json": {
       "head_blob_oid": "3f34a5aad7e6b788bab9226c381cce53337a0643",
-      "matches_head": false,
-      "worktree_sha256": "bb408f78aae2bb55d4ee63609bf2434cb772206c1ac02e98710822b48b137079"
+      "matches_head": true,
+      "worktree_sha256": "b96ee87b49da7f287637b05c749044afe311b3c1a12cb902f3da55431e0ddbe3"
     },
     "spec/proposals/portable-config/strict-numeric/nested-overflow.json": {
       "head_blob_oid": "95b741223eefd92df4d876b2172064820196be5f",
-      "matches_head": false,
-      "worktree_sha256": "ffe9170d8c961527b76c5f53ede04fc6f8f86faea54afc68a9c387a38ed81f7b"
+      "matches_head": true,
+      "worktree_sha256": "43dc68c8697013bcdcaa7f4d09394bf88094a39e760cae03761d345c338c5822"
     },
     "spec/proposals/portable-config/v1.schema.json": {
       "head_blob_oid": "da60a048003f29d54529c701655a49331f42bd36",
-      "matches_head": false,
-      "worktree_sha256": "eb6c016c43d63e480d899dfe91d079bda9096ba12bbe197e885224cd6ccb6558"
+      "matches_head": true,
+      "worktree_sha256": "ca047681c58eb801d6b534382a729fa36104cfd542c1ffcb3185abb6437fc2b0"
     },
     "spec/proposals/portable-config/valid/all-registered.json": {
       "head_blob_oid": "aee302683e2823afbaccf124c1540b267cb4dae5",
-      "matches_head": false,
-      "worktree_sha256": "e40198e97cab2655a645cb6367d4fb006c0a727f4a1b4b5e193a9b6535a9b359"
+      "matches_head": true,
+      "worktree_sha256": "ed686b6961230181114d8ecb81f7d6ce1b487b1d08b15a0239245d89743f16ec"
     },
     "spec/proposals/portable-config/valid/with-extensions.json": {
       "head_blob_oid": "7cc6965a636d96cb17932c1c5c7b314b7daebe42",
-      "matches_head": false,
-      "worktree_sha256": "5d8be24cbc103b9d2ce2060c0189c990e8ab6b4656920f132d672e51bb7a8212"
+      "matches_head": true,
+      "worktree_sha256": "92e2eca96653512abbd513fd66d2c58486aff91772a015b7d299235bdfdc04a2"
     },
     "spec/vectors/README.md": {
       "head_blob_oid": "173cbaf31b9c18482944131236cb609df38d8c7f",
-      "matches_head": false,
-      "worktree_sha256": "06b33e272e6da7b7df054c47a4ad4ed0eb6dadfbe1cfbd79c966449bbb8f3755"
+      "matches_head": true,
+      "worktree_sha256": "4d0d7cea2259b11de53ab56387b94233bbb486ca4abe8328b0e31784a7b4fe6c"
     },
     "spec/vectors/agent-loop.json": {
       "head_blob_oid": "21b23909b030092b022a1df028ff2f5a48121bde",
-      "matches_head": false,
-      "worktree_sha256": "0429e30f6fa4c00f27431145914b6f0762b53aa516a047adeef8705863baa46e"
+      "matches_head": true,
+      "worktree_sha256": "7781123a096a0b954577ce02686c4d8033cc31f065c6a67cf490905447ce41b9"
     },
     "spec/vectors/checkpoint.json": {
       "head_blob_oid": "a848ffab2959082233cf04a0dafd9738f4035e4e",
-      "matches_head": false,
-      "worktree_sha256": "d1cbc963eecb5daf2e2c0ce157bb5020de412b1a3a5cb2b5c40b6c0083b564a6"
+      "matches_head": true,
+      "worktree_sha256": "b2fa575056de6c28449942a1c071077bf3d4424051a8e602e894612229fe55d1"
     },
     "spec/vectors/context.json": {
       "head_blob_oid": "da99c836775ff079f20a010ec62afe0295c19db6",
-      "matches_head": false,
-      "worktree_sha256": "67cc8ea98fabc1345e2043b78969736accabc28ea07c23cf61668dc908593f5a"
+      "matches_head": true,
+      "worktree_sha256": "40290fd06b28a3718d1c3f6d8f1af2b6819130c5dfcedf169f8380b8dbb2b3b8"
     },
     "spec/vectors/event.json": {
       "head_blob_oid": "5aebcc73dde7f23584e6e121e4f3758c60ba84b0",
-      "matches_head": false,
-      "worktree_sha256": "7c29f3f6658b60230076fa74b5197118cdabbaaa3db5f0e68f96281069549151"
+      "matches_head": true,
+      "worktree_sha256": "2ed319695de72dc5e902131627fcbbf8e9aa19fc21603e9ddd6e63b0df856c7f"
     },
     "spec/vectors/jsonschema.json": {
       "head_blob_oid": "bda5a16f6b962b4bc3959346e7896e901a028f58",
-      "matches_head": false,
-      "worktree_sha256": "827d7ae278d5a68a31603b311fc4e29c912e738f3ce45ab6b4cac068427b6625"
+      "matches_head": true,
+      "worktree_sha256": "dd2086445ee7976a22648f539a957fc7ac8931a52a247ffc3ba98c94c6890286"
     },
     "spec/vectors/memory.json": {
       "head_blob_oid": "200c400dc935b66acac0670eef030b4f487fe35d",
-      "matches_head": false,
-      "worktree_sha256": "c6ea7b1a49f782d494914e636c8a1889bff7703c03a0c0d35739d22226ff85c4"
+      "matches_head": true,
+      "worktree_sha256": "e9b6bfa432e8d082061a69403bfb7fa2a202d64840b447c6e17ed18020d2a484"
     },
     "spec/vectors/middleware.json": {
       "head_blob_oid": "8520d5de64953ef6b18399e437135d76e043e703",
-      "matches_head": false,
-      "worktree_sha256": "4191574e1de45f3b91c576bdd8ed4374810940dbfacc52b964d825fc141eabf4"
+      "matches_head": true,
+      "worktree_sha256": "ecd029074199e48fc3b79426c584053d5d19547248b08027191df5e15d8167ea"
     },
     "spec/vectors/plugin.json": {
       "head_blob_oid": "56dae552d4d3a0bc7d8386c5023d51800195de2b",
-      "matches_head": false,
-      "worktree_sha256": "99ce0e39c3832eccc51ab6f2bfc53bc6415d00d49e8b7288307f59e1efe20b54"
+      "matches_head": true,
+      "worktree_sha256": "e72d91b95ba99c0f67aaefd831e297bcdbebe1086e0bbeb4a554ed501186a9a1"
     },
     "spec/vectors/policy.json": {
       "head_blob_oid": "0f9e08f3b2f6ddbbc16105ae4b2789339e55e8fc",
-      "matches_head": false,
-      "worktree_sha256": "34bac9eb39391072afcbea0088b44653c2ad931a5aa5fade6c6fa6274cff0167"
+      "matches_head": true,
+      "worktree_sha256": "a8132bf28863b4d864c24bb3138a198091a069591c35d1479dffd30d68e1ed85"
     },
     "spec/vectors/stream.json": {
       "head_blob_oid": "910bd100e403f8d6ab60b8163c87acd6b3722ab8",
-      "matches_head": false,
-      "worktree_sha256": "d15518eb98e86fe1191eb5bb174e7b9b3a49f8e95981b674f3011a273d930b9c"
+      "matches_head": true,
+      "worktree_sha256": "3a174c99b3719d18fa0fb198454408fb45466a17303a401c2a5a80700762df5c"
     },
     "spec/vectors/toolcall.json": {
       "head_blob_oid": "791351e3cf0e46be3782b547b70ef9ba5691c4fe",
-      "matches_head": false,
-      "worktree_sha256": "ff86dde8fe1bc89a304f10501fdc0357118ab9babf69648cc32e6ff03363e476"
+      "matches_head": true,
+      "worktree_sha256": "c06419071ccc38825469803a564cb936f893ba7a11a823f4dec9c4900c095c55"
     }
   },
-  "version": "0.17.0"
+  "version": "0.18.0"
 }

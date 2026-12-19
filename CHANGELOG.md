@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+## 0.18.0 - 2026-12-19
+
+Source tag `ocaml/v0.18.0`.
+
+- Align JSON Schema subset validation beyond the shared vectors.
+- Expose the tool SpecProvider contract and registry spec metadata.
+- Add an optional PII-redacted event sink.
+
+- Include POSIX and Windows plugin writes in the exchange deadline using nonblocking I/O.
+  Reject oversized requests and clear active state after transport failures.
+  Windows uses a packaged native `PIPE_NOWAIT` stub instead of blocking `Unix.write`;
+  a matching C compiler is now required for source builds. Dune builds the stub
+  automatically; manual bytecode links must include it in a custom runtime.
+- Plugin environments no longer inherit parent variables; use an absolute
+  executable path rather than relying on the parent `PATH`.
+
 ## 0.17.0 - 2026-12-18
 
 Source tag `ocaml/v0.17.0`.
