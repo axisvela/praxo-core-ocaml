@@ -91,7 +91,7 @@ let test_schema root =
   let schema = Praxo_core.parse_json "{\"type\":\"string\",\"pattern\":\"^a+$\"}" in
   let data = Praxo_core.parse_json "\"a\\n\"" in
   check (Praxo_core.validate_schema schema data = ["$"]) "pattern newline";
-  (try ignore (Praxo_core.validate_schema (Praxo_core.parse_json "{\"pattern\":\"(a)\"}") (Praxo_core.parse_json "\"a\"")); fail "unsupported pattern accepted" with Praxo_core.Schema_error _ -> ());
+  (try ignore (Praxo_core.validate_schema (Praxo_core.parse_json "{\"pattern\":\"a(?=b)\"}") (Praxo_core.parse_json "\"a\"")); fail "unsupported pattern accepted" with Praxo_core.Schema_error _ -> ());
   let untyped = Praxo_core.parse_json "{\"enum\":[\"a\",null,{\"x\":1},[1]]}" in
   check (Praxo_core.validate_schema untyped (Praxo_core.parse_json "\"a\"") = []) "untyped enum string";
   check (Praxo_core.validate_schema untyped (Praxo_core.parse_json "null") = []) "untyped enum null";
@@ -104,6 +104,108 @@ let test_schema root =
   check (Praxo_core.validate_schema (Praxo_core.parse_json "{\"type\":\"null\"}") (Praxo_core.parse_json "null") = ["$"]) "unknown type rejects null";
   check (Praxo_core.validate_schema (Praxo_core.parse_json "{\"type\":\"string\",\"pattern\":\"a\"}") (Praxo_core.parse_json "\"ba\"") = []) "unanchored pattern";
   check (Praxo_core.validate_schema (Praxo_core.parse_json "{\"type\":\"string\",\"pattern\":\"^é$\"}") (Praxo_core.parse_json "\"é\"") = []) "unicode pattern";
+  let open Praxo_core in
+  let check_pattern pattern value expected =
+    let schema = Object [ ("type", String "string"); ("pattern", String pattern) ] in
+    let errors = validate_schema schema (String value) in
+    if expected then
+      check (errors = []) ("expected pattern match: " ^ pattern)
+    else
+      check (errors = ["$"]) ("expected pattern mismatch: " ^ pattern)
+  in
+  let check_invalid_pattern pattern =
+    let schema = Object [ ("type", String "string"); ("pattern", String pattern) ] in
+    let rejected =
+      try ignore (validate_schema schema (String "aaaa")); false
+      with Schema_error _ -> true
+    in
+    check rejected ("expected invalid pattern: " ^ pattern)
+  in
+  List.iter (fun (pattern, value) -> check_pattern pattern value true) [
+    ("^a+$", "aaa");
+    ("^.$", "😀");
+    ("^..$", "é你");
+    ("^\\d+$", "123");
+    ("^\\w+$", "abc_1");
+    ("^\\W+$", "é你");
+    ("^\\s+$", " \t\n\012\r");
+    ("^\\bfoo\\b$", "foo");
+    ("^é$", "é");
+    ("^[é]$", "é");
+    ("^[α-ω]$", "β");
+    ("^[^a]$", "é");
+    ("^\\x41$", "A");
+    ("^a\\.b$", "a.b");
+    ("^a+?$", "aaa");
+    ("^a{2,3}?$", "aa");
+    ("^a{2,}$", "aaaa");
+    ("^a{1,1000}$", String.make 1000 'a');
+    ("^a+a+a+b$", "aaab");
+    ("^[a-z][a-z0-9-]*(\\.[a-z0-9][a-z0-9-]*)+\\.[v][0-9]+$", "com.example.echo.v1");
+    ("^(foo|bar)+$", "foobar");
+    ("^(ab+c)+$", "abbcabc");
+    ("^[a-z]+([0-9]+)?$", "abc123");
+    ("^https?://", "https://example.com");
+    ("^(?:ab)+$", "abab");
+  ];
+  List.iter (fun (pattern, value) -> check_pattern pattern value false) [
+    ("^a+$", "aaa\n");
+    ("^a$", "a\n");
+    ("^.$", "\n");
+    ("^\\d+$", "٣");
+    ("^\\w+$", "café");
+    ("^\\W+$", "a");
+    ("^\\s+$", "\xC2\xA0");
+    ("^\\bfoo\\b$", "éfoo");
+    ("^[^a]$", "a");
+    ("^a\\.b$", "axb");
+    ("^a{2,3}?$", "aaaa");
+  ];
+  List.iter check_invalid_pattern [
+    "(a+)+$"; "(a*)*"; "(a|a)+$"; "(a|aa)+$"; "(a?)+";
+    "(\\w+|\\d+)+$"; "a+a+a+a+b"; "(a{2,3})+";
+    String.make 40 '(' ^ "a" ^ String.make 40 ')';
+    "a(?=b)"; "(?!a)"; "(?<=a)b"; "(?<!a)b"; "(a)\\1";
+    "(?i)a"; "(?P<name>a)"; "[[:alpha:]]"; "a++"; "a*+";
+    "\\q"; "\\p{L}"; "\\P{L}"; "\\A"; "a\\z"; "\\v"; "\\a";
+    "\\x{41}"; "a{1001}"; "a**"; "(?:a"; "a)"; "[abc";
+    "[]"; "[^]"; "(a|"; "\\"; "[\\D]"; "[\\b]"; "a{3,2}"; "a{,2}";
+  ];
+  check (validate_schema (Object [ ("type", String "number"); ("maximum", Number 0.) ])
+           (Number 5.) = []) "maximum zero unset";
+  check (validate_schema (Object [ ("enum", Array [ String "a" ]) ]) (String "a") = [])
+    "bare enum match";
+  check (validate_schema (Object [ ("enum", Array [ String "a" ]) ]) (String "b") = ["$"])
+    "bare enum reject";
+  check (validate_schema (Object [ ("enum", Array [ Number 1. ]) ]) (Number 1.0) = [])
+    "numeric enum equality";
+  check (validate_schema (Object [ ("enum", Array [ Number 1. ]) ]) (Bool true) = ["$"])
+    "numeric enum boolean distinct";
+  let unicode_length =
+    Object [ ("type", String "string"); ("minLength", Number 2.); ("maxLength", Number 2.) ]
+  in
+  check (validate_schema unicode_length (String "你好") = []) "unicode length two";
+  check (validate_schema unicode_length (String "😀") = ["$"]) "unicode length emoji one";
+  let invalid_shapes = [
+    Array [];
+    Object [ ("type", Number 42.) ];
+    Object [ ("required", Bool true) ];
+    Object [ ("properties", Array []) ];
+    Object [ ("items", Bool false) ];
+    Object [ ("minimum", String "x") ];
+    Object [ ("minimum", Bool true) ];
+    Object [ ("maxLength", String "x") ];
+    Object [ ("minLength", Number 1.5) ];
+    Object [ ("enum", Object []) ];
+    Object [ ("pattern", Number 42.) ];
+    Object [ ("properties", Object [ ("absent", Object [ ("type", Number 42.) ]) ]) ];
+  ] in
+  List.iter (fun schema ->
+    let rejected =
+      try ignore (validate_schema schema Null); false
+      with Schema_error _ -> true
+    in
+    check rejected "malformed schema accepted") invalid_shapes;
   print_endline "test_schema passed"
 
 let test_manifest root =
@@ -1296,7 +1398,7 @@ let test_candidate () =
   check (spec_version = "0.3.0") "released contract version";
   check (target_spec_version = "0.3.0") "candidate target contract";
   check (released_spec_version = "0.3.0") "released contract binding";
-  check (candidate_version = "0.19.0") "candidate metadata version";
+  check (candidate_version = "0.20.0") "candidate metadata version";
   print_endline "test_candidate passed"
 
 let test_gov_04_retained_configuration () =
@@ -1604,6 +1706,8 @@ let test_exec_04_cancellation_commit_ordering () =
   let session = session_make "exec04" [] in
   let cancelled = ref false in
   let events = ref [] in
+  let trace = ref [] in
+  let projections = ref [] in
   let model = {
     generate = (fun _ ->
       response_make (assistant_message "done" []) (usage_make 0 0));
@@ -1614,7 +1718,14 @@ let test_exec_04_cancellation_commit_ordering () =
     allow_no_policy = true;
     base = { (agent_options model) with
       agent_events = Some (fun event ->
-        events := !events @ [event.event_type]) };
+        events := !events @ [event.event_type];
+        trace := !trace @ ["event:" ^ event.event_type]);
+      agent_on_stream = Some (fun part ->
+        if part.part_kind = "values" &&
+           field "status" part.part_data = Some (String "cancelled") then begin
+          projections := !projections @ [(part.part_step, part.part_data)];
+          trace := !trace @ ["stream:cancelled"]
+        end) };
     cancellation = Some (fun () -> !cancelled);
     cleanups = [(fun _ _ -> cancelled := true)] } in
   let failure =
@@ -1626,6 +1737,64 @@ let test_exec_04_cancellation_commit_ordering () =
   check (List.length (List.filter (fun event ->
     event = "run.completed" || event = "run.failed") !events) = 1)
     "cancellation one terminal";
+  (match !projections with
+   | [(step, data)] ->
+       check (step = 0) "cancellation projection step";
+       check (json_equal data (Object [
+         ("status", String "cancelled");
+         ("reason", String "AGENT_CANCELLED")]))
+         "cancellation projection data"
+   | _ -> check false "cancellation projection count");
+  check (!trace = ["event:run.started"; "stream:cancelled";
+                   "event:run.failed"])
+    "cancellation projection ordering";
+
+  let throwing_events = ref [] in
+  let projection_calls = ref 0 in
+  let throwing_candidate = { (options model) with
+    scope = Some [];
+    allow_no_policy = true;
+    base = { (agent_options model) with
+      agent_events = Some (fun event ->
+        throwing_events := !throwing_events @ [event.event_type]);
+      agent_on_stream = Some (fun part ->
+        if part.part_kind = "values" &&
+           field "status" part.part_data = Some (String "cancelled") then begin
+          incr projection_calls;
+          raise (Failure "stream failed")
+        end) };
+    cancellation = Some (fun () -> true) } in
+  let throwing_failure =
+    try ignore (run throwing_candidate session "go");
+      fail "expected cancellation"
+    with Execution_failure failure -> failure in
+  check (throwing_failure.failure_code = "AGENT_CANCELLED")
+    "stream failure preserves cancellation";
+  check (throwing_failure.failure_operation = "run.execute")
+    "stream failure preserves cancellation operation";
+  check (!projection_calls = 1) "stream failure projection invoked once";
+  check (!throwing_events = ["run.started"; "run.failed"])
+    "stream failure still emits run.failed";
+
+  let legacy_events = ref [] in
+  let legacy_parts = ref [] in
+  let legacy_model = {
+    generate = (fun _ -> raise_core "AGENT_CANCELLED" "cancelled");
+    generate_stream = None;
+  } in
+  let legacy_options = { (agent_options legacy_model) with
+    agent_events = Some (fun event ->
+      legacy_events := !legacy_events @ [event.event_type]);
+    agent_on_stream = Some (fun part ->
+      if part.part_kind = "values" &&
+         field "status" part.part_data = Some (String "cancelled") then
+        legacy_parts := !legacy_parts @ [part]) } in
+  (try ignore (run_agent legacy_options session "go");
+     fail "expected legacy cancellation"
+   with Core_error ("AGENT_CANCELLED", _) -> ());
+  check (List.length !legacy_parts = 1) "legacy cancellation projection once";
+  check (!legacy_events = ["run.started"; "run.failed"])
+    "legacy cancellation failed event";
 
   let committed = ref false in
   let committed_events = ref [] in
@@ -2174,6 +2343,184 @@ let test_agent_stream_failures () =
     "first tool failure cause preserved";
   print_endline "test_agent_stream_failures passed"
 
+let test_p03_execution_deadline_outcome () =
+  let open Praxo_core in
+  let open Praxo_candidate in
+  let session = session_make "p03" [] in
+  let ledger = memory_outcome_ledger () in
+  let seen_remaining = ref None in
+  let seen_owned = ref false in
+  let model = {
+    generate = (fun _ ->
+      seen_remaining := remaining_time ();
+      seen_owned := deadline_owned ();
+      response_make (assistant_message "done" []) (usage_make 0 0));
+    generate_stream = None;
+  } in
+  let candidate = { (options model) with
+    scope = Some [];
+    allow_no_policy = true;
+    base = { (agent_options model) with
+      agent_deadline = Some 1.0;
+      agent_outcome_ledger = Some (outcome_ledger_of_memory ledger) } } in
+  let result = run candidate session "go" in
+  check (result.result_output = "done") "p03 deadline success output";
+  (match !seen_remaining with
+   | Some value -> check (value > 0.0) "p03 deadline remaining propagated"
+   | None -> check false "p03 deadline remaining present");
+  check !seen_owned "p03 deadline owned propagated";
+  check (not (deadline_expired ())) "p03 deadline cleared expired";
+  check (current_deadline () = None) "p03 deadline cleared context";
+  (match memory_outcome_ledger_records ledger with
+   | [record] ->
+       check (record.outcome_state = "succeeded") "p03 success ledger state";
+       check (record.outcome_reason = "OK") "p03 success ledger reason";
+       check (record.outcome_effect_certainty = "unknown")
+         "p03 success ledger certainty";
+       check (not record.outcome_retry_authorized) "p03 success ledger retry"
+   | _ -> check false "p03 success ledger record count");
+
+  let expired_ledger = memory_outcome_ledger () in
+  let slow_model = {
+    generate = (fun _ ->
+      Unix.sleepf 0.05;
+      response_make (assistant_message "late" []) (usage_make 0 0));
+    generate_stream = None;
+  } in
+  let expired_candidate = { (options slow_model) with
+    scope = Some [];
+    allow_no_policy = true;
+    base = { (agent_options slow_model) with
+      agent_deadline = Some 0.01;
+      agent_outcome_ledger = Some (outcome_ledger_of_memory expired_ledger) } } in
+  let expired_failure =
+    try ignore (run expired_candidate session "go"); fail "p03 deadline expected"
+    with Execution_failure failure -> failure in
+  check (expired_failure.failure_code = "AGENT_DEADLINE_EXCEEDED")
+    "p03 deadline code";
+  check (expired_failure.failure_category = "lifecycle")
+    "p03 deadline category";
+  check (expired_failure.failure_operation = "run.execute")
+    "p03 deadline operation";
+  check (not (deadline_expired ())) "p03 expired deadline cleared";
+  check (current_deadline () = None) "p03 expired deadline context cleared";
+  (match memory_outcome_ledger_records expired_ledger with
+   | [record] ->
+       check (record.outcome_state = "failed") "p03 deadline ledger state";
+       check (record.outcome_reason = "AGENT_DEADLINE_EXCEEDED")
+         "p03 deadline ledger reason";
+       check (not record.outcome_retry_authorized)
+         "p03 deadline ledger retry"
+   | _ -> check false "p03 deadline ledger count");
+
+  let immediate_candidate = { (options model) with
+    scope = Some [];
+    allow_no_policy = true;
+    base = { (agent_options model) with agent_deadline = Some 0.0 } } in
+  (try ignore (run immediate_candidate session "go");
+     fail "p03 non-positive deadline expected"
+   with Execution_failure failure ->
+     check (failure.failure_code = "AGENT_DEADLINE_EXCEEDED")
+       "p03 non-positive deadline code");
+
+  let cancelled = ref true in
+  let cancel_ledger = memory_outcome_ledger () in
+  let cancel_candidate = { (options model) with
+    scope = Some [];
+    allow_no_policy = true;
+    cancellation = Some (fun () -> !cancelled);
+    base = { (agent_options model) with
+      agent_outcome_ledger = Some (outcome_ledger_of_memory cancel_ledger) } } in
+  (try ignore (run cancel_candidate session "go");
+     fail "p03 cancellation expected"
+   with Execution_failure failure ->
+     check (failure.failure_code = "AGENT_CANCELLED") "p03 cancellation code");
+  (match memory_outcome_ledger_records cancel_ledger with
+   | [record] ->
+       check (record.outcome_state = "cancelled") "p03 cancellation ledger state";
+       check (record.outcome_reason = "AGENT_CANCELLED")
+         "p03 cancellation ledger reason"
+   | _ -> check false "p03 cancellation ledger count");
+
+  let primary = Failure "p03 primary" in
+  let ledger_failure = Failure "p03 ledger secondary" in
+  let primary_model = {
+    generate = (fun _ -> raise primary);
+    generate_stream = None;
+  } in
+  let failing_ledger = {
+    record_outcome = (fun _ -> raise ledger_failure);
+  } in
+  let primary_candidate = { (options primary_model) with
+    scope = Some [];
+    allow_no_policy = true;
+    base = { (agent_options primary_model) with
+      agent_outcome_ledger = Some failing_ledger } } in
+  (try ignore (run primary_candidate session "go");
+     fail "p03 primary failure expected"
+   with error ->
+     (match error with
+      | Execution_failure failure ->
+          check (failure.failure_code = "AGENT_MODEL_FAILED")
+            "p03 primary code preserved";
+          check (failure.failure_cause == primary) "p03 primary cause preserved"
+      | _ -> check false "p03 primary failure type");
+     check (List.exists (fun item -> item == ledger_failure)
+       (secondary_errors error)) "p03 ledger failure secondary");
+
+  let cleanup = Failure "p03 cleanup secondary" in
+  let cleanup_candidate = { (options model) with
+    scope = Some [];
+    allow_no_policy = true;
+    base = { (agent_options model) with
+      agent_events = Some (fun event ->
+        if event.event_type = "run.failed" then raise primary) };
+    cancellation = Some (fun () -> true);
+    cleanups = [(fun _ _ -> raise cleanup)] } in
+  (try ignore (run cleanup_candidate session "go");
+     fail "p03 cleanup secondary expected"
+   with error ->
+     (match error with
+      | Execution_failure failure ->
+          check (failure.failure_code = "AGENT_CANCELLED")
+            "p03 cancellation preserved"
+      | _ -> check false "p03 cleanup primary type");
+     check (List.exists (fun item -> item == cleanup)
+       (secondary_errors error)) "p03 cleanup failure secondary");
+
+  let validated = memory_outcome_ledger () in
+  let valid_record = {
+    outcome_run_id = "run-validation";
+    outcome_session_id = "s";
+    outcome_state = "failed";
+    outcome_reason = "TOOL_RESULT";
+    outcome_effect_certainty = "committed";
+    outcome_retry_authorized = true;
+  } in
+  memory_outcome_ledger_record validated valid_record;
+  (match memory_outcome_ledger_load validated "run-validation" with
+   | Some loaded ->
+       check (loaded.outcome_run_id = "run-validation") "p03 ledger load"
+   | None -> check false "p03 ledger load present");
+  check (List.length (memory_outcome_ledger_records validated) = 1)
+    "p03 ledger all records";
+  let rejects record =
+    try validate_outcome_record record; false
+    with Invalid_argument _ -> true in
+  check (rejects { valid_record with outcome_run_id = "" })
+    "p03 ledger run id required";
+  check (rejects { valid_record with outcome_state = "bogus" })
+    "p03 ledger state validated";
+  check (rejects { valid_record with outcome_reason = "" })
+    "p03 ledger reason required";
+  check (rejects { valid_record with outcome_effect_certainty = "bogus" })
+    "p03 ledger certainty validated";
+  check (rejects { valid_record with
+                   outcome_effect_certainty = "unknown";
+                   outcome_retry_authorized = true })
+    "p03 ledger unknown retry rejected";
+  print_endline "test_p03_execution_deadline_outcome passed"
+
 let () =
   let root = if Array.length Sys.argv > 1 then Sys.argv.(1) else "../../spec" in
   let plugin =
@@ -2216,6 +2563,7 @@ let () =
   test_tool_binding_isolation ();
   test_agent_stream_projections ();
   test_agent_stream_failures ();
+  test_p03_execution_deadline_outcome ();
   Praxo_adapter_tests.test_openai_adapter ();
   Praxo_adapter_tests.test_anthropic_adapter ();
   Praxo_adapter_tests.test_gemini_adapter ();
