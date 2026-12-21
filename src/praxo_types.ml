@@ -21,7 +21,7 @@ exception Schema_error of string
 exception Toolcall_error of string
 
 let spec_version = "0.3.0"
-let sdk_version = "0.20.0"
+let sdk_version = "0.21.0"
 
 let stream_kinds = ["values"; "updates"; "messages"; "tasks"; "debug"; "checkpoint"]
 let max_json = 1048576
@@ -230,8 +230,15 @@ type otel_sink = {
   otel_endpoint : string;
   otel_service_name : string;
   otel_allowed_data_keys : string list;
+  otel_include_correlation_ids : bool;
   otel_clock : unit -> int;
   otel_transport : otel_transport;
+}
+type otel_metrics = {
+  otel_metrics_endpoint : string;
+  otel_metrics_service_name : string;
+  otel_metrics_clock : unit -> int;
+  otel_metrics_transport : otel_transport;
 }
 type document = {
   document_id : string;
