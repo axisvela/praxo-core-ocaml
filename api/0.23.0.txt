@@ -1,5 +1,5 @@
-# PRAXO-CORE OCaml Core API 0.22.0
-# SPEC_VERSION 0.3.0
+# PRAXO-CORE OCaml Core API 0.23.0
+# SPEC_VERSION 0.4.0
 
 type json =
 type call = {

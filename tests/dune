@@ -31,4 +31,15 @@
  (modules praxo_portable_shared_tests)
  (libraries praxo-core unix)
  (deps (source_tree spec))
- (action (run %{test} spec/proposals/portable-config)))
+ (action (run %{test} spec/portable-config)))
+
+(test
+ (name praxo_spec04_tests)
+ (modes byte)
+ (link_flags (:standard -custom -g))
+ (modules praxo_spec04_support praxo_spec04_governance praxo_spec04_configuration
+          praxo_spec04_lifecycle praxo_spec04_delegation praxo_spec04_delegation_agent
+          praxo_spec04_run praxo_spec04_tests)
+ (libraries praxo-core unix threads)
+ (deps (source_tree spec))
+ (action (run %{test} spec)))
