@@ -1,7 +1,7 @@
 open Praxo_core
 open Praxo_candidate_support
 include Praxo_candidate_contract
-let candidate_version = "0.23.0"
+let candidate_version = "0.24.0"
 let target_spec_version = "0.3.0"
 let released_spec_version = "0.4.0"
 type model_middleware = model -> model
@@ -81,7 +81,9 @@ let execute candidate effective scope session prompt =
   (match call_limit with
    | Some limit -> limit.models_called <- 0; limit.tools_called <- 0
    | None -> ());
-  let run_id = "run-" ^ string_of_int (int_of_float (Sys.time ())) in
+  let run_id = Praxo_runtime.new_run_id () in
+  let correlation = Praxo_runtime.run_correlation run_id session.session_id in
+  Praxo_runtime.with_execution_correlation correlation (fun () ->
   let messages = ref session.session_messages in
   if effective.agent_system_prompt <> "" then
     messages := text_message "system" effective.agent_system_prompt :: !messages;
@@ -478,7 +480,7 @@ let execute candidate effective scope session prompt =
            value
        | None ->
            raise (Boundary.at "run.execute"
-             (Core_error ("EXECUTION_INTERNAL", "candidate: no result"))))
+             (Core_error ("EXECUTION_INTERNAL", "candidate: no result")))))
 let run candidate session prompt =
   (match candidate.base.agent_deadline with
    | Some timeout when timeout <= 0.0 ->

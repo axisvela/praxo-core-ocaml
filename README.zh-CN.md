@@ -9,8 +9,8 @@ PRAXO-CORE（praxo-core、praxocore）是一个可嵌入、MIT 许可的 Agent �
 | 项目 | 值 |
 | --- | --- |
 | 包名 | `praxo-core` |
-| 当前源码版本 | `0.23.0` |
-| 源码标签 | `ocaml/v0.23.0` |
+| 当前源码版本 | `0.24.0` |
+| 源码标签 | `ocaml/v0.24.0` |
 | 契约 | `SPEC_VERSION` `0.4.0` |
 | 注册表 | 未发布到 opam；注册等待处理 |
 | 许可证 | MIT |

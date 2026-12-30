@@ -21,7 +21,7 @@ exception Schema_error of string
 exception Toolcall_error of string
 
 let spec_version = "0.4.0"
-let sdk_version = "0.23.0"
+let sdk_version = "0.24.0"
 
 let stream_kinds = ["values"; "updates"; "messages"; "tasks"; "debug"; "checkpoint"]
 let max_json = 1048576
@@ -64,6 +64,12 @@ type run_result = {
   result_output : string;
   result_steps : int;
   result_usage : usage;
+}
+type execution_correlation = {
+  correlation_run_id : string;
+  correlation_root_run_id : string;
+  correlation_parent_run_id : string;
+  correlation_session_id : string;
 }
 type memory_record = {
   record_id : string;
