@@ -1,4 +1,4 @@
 (lang dune 3.0)
 (name praxo_core)
-(version 0.24.0)
+(version 0.25.0)
 (generate_opam_files false)

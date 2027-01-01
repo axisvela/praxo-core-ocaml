@@ -1,0 +1,6 @@
+(library
+ (name praxo_otlp)
+ (public_name praxo-core.otlp)
+ (wrapped false)
+ (modules praxo_otlp)
+ (libraries praxo-core unix))

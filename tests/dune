@@ -43,3 +43,21 @@
  (libraries praxo-core unix threads)
  (deps (source_tree spec))
  (action (run %{test} spec)))
+
+(test
+ (name praxo_spec05_correlation)
+ (flags (:standard -g -I src/.praxo_core.objs/byte))
+ (modes byte)
+ (link_flags (:standard -custom -g))
+ (modules praxo_spec05_support praxo_spec05_cor praxo_spec05_correlation)
+ (libraries praxo-core unix)
+ (deps (source_tree spec))
+ (action (setenv PRAXO_SPEC_ROOT spec (run %{test}))))
+
+(test
+ (name praxo_lifecycle)
+ (flags (:standard -g -I src/.praxo_core.objs/byte))
+ (modes byte)
+ (link_flags (:standard -custom -g))
+ (modules praxo_lifecycle)
+ (libraries praxo-core praxo-core.otlp unix))

@@ -1,16 +1,16 @@
 {
   "canonical_repository": "https://github.com/axisvela/praxo-core",
-  "canonical_tag_commit": "c8e1a9ff079eca3d66eafb3a1434c424b940324a",
-  "canonical_tag_reference": "ocaml/v0.24.0",
+  "canonical_tag_commit": "c867c9bb43e7210fc7428b001589bdd812a45639",
+  "canonical_tag_reference": "ocaml/v0.25.0",
   "generator": "scripts/languages/ocaml/build_ocaml_package.py",
   "git_object_format": "sha1",
-  "head_commit": "d5b3231b5ceb0582ac75fff91319fb3c45874aa6",
+  "head_commit": "9940069dc5708329b0dc41eb934f1a22fec02ac6",
   "identity_note": "Tag and HEAD are references only; worktree_sha256 identifies each actual input, not tagged content.",
   "inputs": {
     "language/ocaml/CHANGELOG.md": {
-      "head_blob_oid": "7e8205b4c4fb30e7404e32c411f5132453d79adc",
+      "head_blob_oid": "d9001b63200784b1e27a19484f98712666a2f2de",
       "matches_head": true,
-      "worktree_sha256": "9022d8f179701f1bd11dd2e801757a05382f23610d8905a024fd13fd438c4822"
+      "worktree_sha256": "097057d85ac3f472234edd1bce87b7d67287b405ad7ec3acf7ed6c0d266cf36c"
     },
     "language/ocaml/LICENSE": {
       "head_blob_oid": "0282b364b0c4a7afc40b1e425660360f0fc7786c",
@@ -18,14 +18,24 @@
       "worktree_sha256": "59324f426bcbfe5c8952892695c43510d757b598143b62d615165291265b48d1"
     },
     "language/ocaml/VERSION": {
-      "head_blob_oid": "2094a100ca8bd90c2861a5da1807755ff3608831",
+      "head_blob_oid": "d21d277be513781949acc78323bca782b467679d",
       "matches_head": true,
-      "worktree_sha256": "dbf81d3754264f6dce22444d551ef30913c3959a2ecc784a786162df068d5435"
+      "worktree_sha256": "4b67cac8ce2a6e82a4e11ba210c84b4adfc72db7f4629785f7d3d09d6147795d"
     },
-    "language/ocaml/api/0.24.0.txt": {
-      "head_blob_oid": "86bac346c0d1f4b0109cc29416d489e4db75a66f",
+    "language/ocaml/api/0.25.0.txt": {
+      "head_blob_oid": "b10b96b22ba8f327d2365849ca1d6b161d5097ee",
       "matches_head": true,
-      "worktree_sha256": "a1fc0e1fbd0c05bf50982e61d3287ebe91a0fc2b0bdb275581dd3e2b628da690"
+      "worktree_sha256": "06623ffd4810a4a83be8f1c9efac6368cacf3961165d49fd31a79d56a248bf0e"
+    },
+    "language/ocaml/src/adapters/praxo_otlp.ml": {
+      "head_blob_oid": "9abdadee50f30530b80404dbbe050ee7267e05b6",
+      "matches_head": true,
+      "worktree_sha256": "934db44bfa6a4a8efe3bc81f148df46b5f8e9d8d45159b1847eaa926d66e2adf"
+    },
+    "language/ocaml/src/adapters/praxo_otlp.mli": {
+      "head_blob_oid": "0ec6b2ff908339c24a71c7b19068d35753e413a6",
+      "matches_head": true,
+      "worktree_sha256": "f531bd09bf5ff9861e7e44df4655308e69aef01d8cd4fe95b26bcf926ae6af00"
     },
     "language/ocaml/src/experimental/praxo_portable_shared_config.ml": {
       "head_blob_oid": "e18c7b40b443a786b56481993505600e9a96d6e5",
@@ -38,9 +48,9 @@
       "worktree_sha256": "adeeab457da833f4161a9a2a9e0182b7487b037ec14c9756df1a063995d715c9"
     },
     "language/ocaml/src/praxo_agent.ml": {
-      "head_blob_oid": "71aa7bd14066b1cd9aa6d83fb184ae78b4ee576e",
+      "head_blob_oid": "2f0d123d05469c204a286bc89cc0f4cf1fe7775a",
       "matches_head": true,
-      "worktree_sha256": "d26b365ef3ba8b1b145a81421a238728234e5ceb14c450b2f8b179e62485611a"
+      "worktree_sha256": "036e58195c7b2dff05dba2eb66e5f95bc0cb7d4ded9581386f9f827dc0994db3"
     },
     "language/ocaml/src/praxo_anthropic.ml": {
       "head_blob_oid": "ff4bdec56d82880f83d7cc62398e850db53f814c",
@@ -48,9 +58,9 @@
       "worktree_sha256": "7a0028cfd93a315842a542f236a9f4bb3f51c5cf6954d4a7c65cad66875e093c"
     },
     "language/ocaml/src/praxo_candidate.ml": {
-      "head_blob_oid": "45b75467d60585d11165bbd7159a09899547c47f",
+      "head_blob_oid": "4d804162815d1d196f0f5ae40acc504e2232c5ef",
       "matches_head": true,
-      "worktree_sha256": "d67cedd628aa3a340783973ae13f4a912ca983e3b3a53672fbd47c30daacea32"
+      "worktree_sha256": "ed457d60c660ba26f8776a5dfaa4fd7adc7ff9f8df02c51e441977b4853c044a"
     },
     "language/ocaml/src/praxo_candidate.mli": {
       "head_blob_oid": "5bf639f91d0e2e72a56aec7230bf651fe44c27bb",
@@ -61,6 +71,11 @@
       "head_blob_oid": "7146d708ef877d6f1c0334e385364c57e1071b6e",
       "matches_head": true,
       "worktree_sha256": "643fa1a3853041b1776f493e1ff9576355349f65e24eebc90f3cb183fdc0885a"
+    },
+    "language/ocaml/src/praxo_candidate_options.ml": {
+      "head_blob_oid": "b84a3a6358cf1ed529a812356fb3b57510030fdf",
+      "matches_head": true,
+      "worktree_sha256": "09923ffcd3f6d213a3f72a906e8454fc81b07e03a63a663ecdb33935b33103de"
     },
     "language/ocaml/src/praxo_candidate_support.ml": {
       "head_blob_oid": "5839ffc54d0f174255aec320c65e2af0e5ffe7ae",
@@ -172,6 +187,36 @@
       "matches_head": true,
       "worktree_sha256": "13fdee52e35b6e4964ff7812ed2e8e77c379c3d7f334d08d570909ca6bbdd270"
     },
+    "language/ocaml/src/praxo_correlation.ml": {
+      "head_blob_oid": "72f9dde40c658e4ef48fb377eb1e3462dc354863",
+      "matches_head": true,
+      "worktree_sha256": "f0d30cfcf0466e3d5004e874c51a2fb05a8cf7215ecd14924b1deb400bf6b763"
+    },
+    "language/ocaml/src/praxo_correlation.mli": {
+      "head_blob_oid": "76fd31d6b46fc4951a9904d9ab3ee9f5154b8fa1",
+      "matches_head": true,
+      "worktree_sha256": "b64611f07293b7c72f29fb25bec11a1dc213e987d05b85d2a9e10a843fc678fe"
+    },
+    "language/ocaml/src/praxo_correlation_mapping.ml": {
+      "head_blob_oid": "3a6c6d9cc18ae480ae775d5438a74f5b280cb23c",
+      "matches_head": true,
+      "worktree_sha256": "87ae20062e761a7ba23da46cc2f88c5f958cb06c4e6875cc48870f30be5b35ed"
+    },
+    "language/ocaml/src/praxo_correlation_propagation.ml": {
+      "head_blob_oid": "74f137f324c8ec3627e707cb56df946adabe1b08",
+      "matches_head": true,
+      "worktree_sha256": "cbf46b116c33330db610e8aa81153676b66687ea0feb292b9b7c0e54c576daaf"
+    },
+    "language/ocaml/src/praxo_correlation_state.ml": {
+      "head_blob_oid": "be16a8b1dfdc193fc9a94ff86430aa8e79962508",
+      "matches_head": true,
+      "worktree_sha256": "795fcc401fa77bff28ebbbf3d41680aa4c9d5292d9d20efdfa42962b654658a4"
+    },
+    "language/ocaml/src/praxo_correlation_types.ml": {
+      "head_blob_oid": "192c67fa1cbb19e41d8c60b57bc7acc1ecab14a3",
+      "matches_head": true,
+      "worktree_sha256": "d2c54fd5128c36dcf2ece62082999ac26d27f62fd09c37966e39d29a3ba763dd"
+    },
     "language/ocaml/src/praxo_gemini.ml": {
       "head_blob_oid": "5e2121dc9302224aea7fed8d1b7b634bcff07c07",
       "matches_head": true,
@@ -201,6 +246,16 @@
       "head_blob_oid": "dd4133d412cec9d647a7b6c727d59ffc82f971db",
       "matches_head": true,
       "worktree_sha256": "a94ca33e0951847f642c188297aca0b06d4d2bfa5181d913bcea6ee5c35ac37a"
+    },
+    "language/ocaml/src/praxo_observation.ml": {
+      "head_blob_oid": "c39980a72725db9db4c629b429f3459c9fe39b0e",
+      "matches_head": true,
+      "worktree_sha256": "123983e5232de1f19adc4c2556c8ba3f28b4acb41871a78eac361bb3f6f25a1a"
+    },
+    "language/ocaml/src/praxo_observation.mli": {
+      "head_blob_oid": "bcb07a9d92aebb1c37ae758fcdf37ceb8229bb1d",
+      "matches_head": true,
+      "worktree_sha256": "12c9da514a8d4f60c94019c244d182a4b30a9f63ea69a5ecd4f5d0bb758cb61e"
     },
     "language/ocaml/src/praxo_openai.ml": {
       "head_blob_oid": "0430c2f06c8d756ee38acad932235ffb0f11798f",
@@ -233,9 +288,9 @@
       "worktree_sha256": "bbebfe5761046563e508c49d3896d62fa817f50a34a9f8ff7d89b7bc65d16a6d"
     },
     "language/ocaml/src/praxo_runtime.ml": {
-      "head_blob_oid": "63682afe88d50b382f9b756e2190c3ed17e6e2fc",
+      "head_blob_oid": "2be59569724fa1f1c263d2b8d30b33a019c32b71",
       "matches_head": true,
-      "worktree_sha256": "fbf378e691163951c9768354409ef1f90ae69f6a933182035b7a1986033653bd"
+      "worktree_sha256": "097540b753de2ca22aca2e37063e74763cbd6f3d576cf66d7df1746537c49ad7"
     },
     "language/ocaml/src/praxo_runtime_text.ml": {
       "head_blob_oid": "871885c0cc61306a3ba92e29bbda8e70a0340406",
@@ -258,9 +313,9 @@
       "worktree_sha256": "36ff73d1a15ceadcddbbe83abb961127088de52ab6ff94b5833554bb8b8ad37a"
     },
     "language/ocaml/src/praxo_types.ml": {
-      "head_blob_oid": "31414be7604c0c483ad7c8b4b6ea66634fa2d928",
+      "head_blob_oid": "aac683668bf4c190f356e86b76db7b5cc25fa138",
       "matches_head": true,
-      "worktree_sha256": "bead1fd016b43b74568e976156401a16d3abf841265a090eb5b51f6aa1e48649"
+      "worktree_sha256": "e3e3376a8264e3df4d9213db0bd658186d7a8dcbc160fb6c020633ee1cec4d3f"
     },
     "language/ocaml/tests/plugin_pipe.ml": {
       "head_blob_oid": "8a353f7cf1849b467ab743afa50dc702e6d0906f",
@@ -271,6 +326,11 @@
       "head_blob_oid": "2ccb80ef6883a776f7cc094ae9e3f36a8842ad46",
       "matches_head": true,
       "worktree_sha256": "d639255a4c7218c41b7c70eee61cf0451e92024a1507ade3311af8a43bfeecf5"
+    },
+    "language/ocaml/tests/praxo_lifecycle.ml": {
+      "head_blob_oid": "4f0930194d67841c2109821cc66e1f854b2f1782",
+      "matches_head": true,
+      "worktree_sha256": "c1efb33d03eab0c24d0d1bd4bc724f40e90a172eb380efc4c900adf902fbb0ec"
     },
     "language/ocaml/tests/praxo_portable_shared_tests.ml": {
       "head_blob_oid": "9d78874a71d80e954ec09a561aea7fa06ff2e918",
@@ -303,9 +363,9 @@
       "worktree_sha256": "d52c013ffd1d161955b8e8ceac1533d2c68e0f809b71aba1bdd146087ad0ed08"
     },
     "language/ocaml/tests/praxo_spec04_run.ml": {
-      "head_blob_oid": "7772699d573e2c76852c38a2bb8bc8a9b5c96080",
+      "head_blob_oid": "5412022611fe0e6aab3aab5ec4d8419122206592",
       "matches_head": true,
-      "worktree_sha256": "d020b7fed3c01ec38b5b98415e52c0e3542cf54373fef86ad1bc7e3d2f4564b6"
+      "worktree_sha256": "5ea83f78158474bd7ee65be42b0478b6473595a86a13ef15545478e3cbd58bc9"
     },
     "language/ocaml/tests/praxo_spec04_support.ml": {
       "head_blob_oid": "bb2e70c253d83baf4f1c65d203190fcc57aa0d0b",
@@ -317,10 +377,25 @@
       "matches_head": true,
       "worktree_sha256": "af7e1e6d9ad1f9a104dbe254007c10be53437b642471f96fa685fb57b0176fb6"
     },
-    "language/ocaml/tests/praxo_tests.ml": {
-      "head_blob_oid": "49d7495cf3c8ea81d20f004a3ea43f369fbe462b",
+    "language/ocaml/tests/praxo_spec05_cor.ml": {
+      "head_blob_oid": "45729b6d0c8b8a87af8707e4a7fe4f24c1ab3533",
       "matches_head": true,
-      "worktree_sha256": "b31d97fef5a90529b86f5d92a4be5767bc1f59d664bd3e2be31a64d45946141b"
+      "worktree_sha256": "f70f03e41aeb8b768bb79c71a514a129a0ab648e2f569c27cf825465769a3ce5"
+    },
+    "language/ocaml/tests/praxo_spec05_correlation.ml": {
+      "head_blob_oid": "e57bd3051beeee260253e25c3ad56cb30994c08f",
+      "matches_head": true,
+      "worktree_sha256": "cea14235be104b3123e979209f4367f106f4e31e6b60111c53578373e3754ec6"
+    },
+    "language/ocaml/tests/praxo_spec05_support.ml": {
+      "head_blob_oid": "d1df640af85755337a13514e03a6baeb83594e36",
+      "matches_head": true,
+      "worktree_sha256": "0201c582a920af03d569c1d51d84ee5eacc0f9a63069adb56a54bc5dad7746f3"
+    },
+    "language/ocaml/tests/praxo_tests.ml": {
+      "head_blob_oid": "bc1ed42002fafb73b7b9351195dd8ad6e08d896f",
+      "matches_head": true,
+      "worktree_sha256": "f9799492a80bd813b3d898d3aefaf0e11b7032b9d92a70a2b3852206c3d14087"
     },
     "language/ocaml/tests/process_plugin.ml": {
       "head_blob_oid": "839963e0b60afb80135cd9f559b5a4ef6fd87a91",
@@ -338,9 +413,14 @@
       "worktree_sha256": "c38a33462b3fafc0e01d6cec56e7d71c2cf7aeae34abdef7c82d7b32c3dd097d"
     },
     "scripts/languages/ocaml/build_ocaml_package.py": {
-      "head_blob_oid": "3941ca6741dac79a3c51b00637eebd489042a576",
+      "head_blob_oid": "69457abc804d284ecc872cc7c061277208f1366d",
       "matches_head": true,
-      "worktree_sha256": "516ace71cc39f228ee7ddf4f5608d7b8103be55bcc84b8bdf62d0c769716612d"
+      "worktree_sha256": "6b65b2bfacdb8c085008b9fc74c5a070d86a04e74bd1f8163c112b5ebf6a10f7"
+    },
+    "scripts/languages/ocaml/ocaml_package_contract05.py": {
+      "head_blob_oid": "d122f5d30b08d3b4cf8f0d5d66b6bd640389b5b8",
+      "matches_head": true,
+      "worktree_sha256": "e49b6b9719ee52e38bbd4324a0fc6c9078cebf48d1e03bf92b3e4b4294f45723"
     },
     "spec/contract-0.4.0/README.md": {
       "head_blob_oid": "73e0ac10d86ca30b59d266c007bbc73df03dd6b1",
@@ -363,9 +443,39 @@
       "worktree_sha256": "d4c5c09061d68c167cf90522b18b05f935f4faed29458226a84f232a2ba2fa96"
     },
     "spec/contract-0.4.0/governance.json": {
-      "head_blob_oid": "6c1d2f97f2b4d8cb0352560df49383c69c849dac",
+      "head_blob_oid": "4eb9d25b9f066c1018316240ebc068063eb08345",
       "matches_head": true,
-      "worktree_sha256": "80e8bb2448e933ea65debeba527ba0c91077bc293edfcc191c7e681724979b2e"
+      "worktree_sha256": "3a47304bc19cfd3f59d081542739d4878c90426cd37485965a62f97e92b2d52a"
+    },
+    "spec/contract-0.5.0/README.md": {
+      "head_blob_oid": "c346b3b1f55665bd40c3c5aded4a22eb928858be",
+      "matches_head": true,
+      "worktree_sha256": "b08527c98ee792fc9d8fdf0fee50a1498cce5535f0dd311b3eb6e60696ccee8c"
+    },
+    "spec/contract-0.5.0/cor.json": {
+      "head_blob_oid": "a0f00206ae3ffb726c380f36edbf539c2c2dd2de",
+      "matches_head": true,
+      "worktree_sha256": "07e6a668ddd44b8666dd75289254e5f9237bdd76fcb9334e637f4327a173cc12"
+    },
+    "spec/contract-0.5.0/correlation.json": {
+      "head_blob_oid": "842275c7b3940cad0adb8bec898ac4570de99407",
+      "matches_head": true,
+      "worktree_sha256": "fef1d0fce2939dcd4e5788ba752823d1276ff3ebf5ca497d6d8815d999e8834e"
+    },
+    "spec/contract-0.5.0/mapping.json": {
+      "head_blob_oid": "db5fd83a6c9507c5c55f7573a6c501aff2de004f",
+      "matches_head": true,
+      "worktree_sha256": "063008f40d8d2ebb7add52776ef5dba10967fe90268d58d3793a4cbb7803edec"
+    },
+    "spec/contract-0.5.0/profile.json": {
+      "head_blob_oid": "40966670f42641e46486d11cf820b759f4588ee8",
+      "matches_head": true,
+      "worktree_sha256": "587a73405582be7f4cf4da859d5b6af7222f54c5b81d4a4ed109a692226c43c2"
+    },
+    "spec/contract-0.5.0/propagation.json": {
+      "head_blob_oid": "7f89afe68fb364790bed5a6c7083c7f7e12a1b16",
+      "matches_head": true,
+      "worktree_sha256": "a337caf81d3bee97e8de69c58c37cfd898a4fc78ac4a0e8becdc403ace3ac07c"
     },
     "spec/portable-config/README.md": {
       "head_blob_oid": "4d55316cd40e25de510ea29705e1237778ddb3fb",
@@ -613,60 +723,60 @@
       "worktree_sha256": "4d0d7cea2259b11de53ab56387b94233bbb486ca4abe8328b0e31784a7b4fe6c"
     },
     "spec/vectors/agent-loop.json": {
-      "head_blob_oid": "7e7eef1108ac6580cd562f4fa9afe1a4313af129",
+      "head_blob_oid": "f612dc65352ce23b243ba960ae30d0f55fa258a9",
       "matches_head": true,
-      "worktree_sha256": "1b524eded80cd5ae409eba03606913f33864337427846121f0e0bc452d9934cf"
+      "worktree_sha256": "bcaf15c656bb985099e5f01d7fb06d5e6d7340133b922758baf87c4a03241851"
     },
     "spec/vectors/checkpoint.json": {
-      "head_blob_oid": "28f60d25572c9cef83717c1dc9bb6d781eb1ce04",
+      "head_blob_oid": "ef7afda29cbda5e31ab2c1b4f1d3172ef8c461bb",
       "matches_head": true,
-      "worktree_sha256": "fa1dacded58110adee4ae255fbcf626a5460ecfbdc24c2a7d2ff84d89f1dbe03"
+      "worktree_sha256": "766bf2a1a825448c2f709c810263ca80172feb62a4ce9a0257f29263837e0ede"
     },
     "spec/vectors/context.json": {
-      "head_blob_oid": "1cd1c4fde604ff4c5d4d1c3186f6546e78ccd57d",
+      "head_blob_oid": "79096b9748175e41fbf465f0d08f7d55e2e03523",
       "matches_head": true,
-      "worktree_sha256": "c549922a6fce46fc43b80b8cee387841bd16d35e54dbc2505bedbba0a22cce9e"
+      "worktree_sha256": "76670ce0c8606e9216f44c1af5725c6beeb2bf73262d671e465f4702bf2fc579"
     },
     "spec/vectors/event.json": {
-      "head_blob_oid": "a2e71a2d72f551478c3887063879ae471f9d9a3d",
+      "head_blob_oid": "928536b01600a4c5aee9ffec9b100cf59a957923",
       "matches_head": true,
-      "worktree_sha256": "3792cc02d245522b343853295b8de2c9b454b5747d79a633d6b9f38d64313aa8"
+      "worktree_sha256": "e6b34a835f53ec7d50aedd86eaaa6f3f40adb2e27ab6f4ac1ae6510f6efd9132"
     },
     "spec/vectors/jsonschema.json": {
-      "head_blob_oid": "9ede952b64c4246a485283df3b99ac92104d8832",
+      "head_blob_oid": "7325ca36141aa113f40cc6bab2f51528d144da04",
       "matches_head": true,
-      "worktree_sha256": "2233c50f5addde258ee65215eab090f0b33d37b6ad14f4523c8098e7d86d2382"
+      "worktree_sha256": "fce5c864b92d73ee56fb3a50c398277f0cdc97ae6c1c8ce14397bd5d4465defc"
     },
     "spec/vectors/memory.json": {
-      "head_blob_oid": "c4811cb28742bd0dce4ac85a364c4c27c705cf1e",
+      "head_blob_oid": "2ed15a0e014c46b59f2fdba947a839c25927a37a",
       "matches_head": true,
-      "worktree_sha256": "f25e4ca90f8cadc67e49e78444430c0bdf7beec295b978fa57ec8aa7b536d401"
+      "worktree_sha256": "177aab9467cbab785e432c028d4c8f1e9360f9d2fe4d24cc9db64cefa06787c1"
     },
     "spec/vectors/middleware.json": {
-      "head_blob_oid": "ff345912a9946e58e52ab803cd2d1eec072fecff",
+      "head_blob_oid": "ebdda46be1c2ad9e25567b91f3f94e2718c28b90",
       "matches_head": true,
-      "worktree_sha256": "5f4ed86edd9f8b88fbc886849902c00ae93520230da0c4dc7fed7db8bf546683"
+      "worktree_sha256": "7f2c539a18b3ad49afed9d3e165f6d47437737d7227f852c796bf86f8d230238"
     },
     "spec/vectors/plugin.json": {
-      "head_blob_oid": "32de7d21f7d928b6a49febee93a638a416718eeb",
+      "head_blob_oid": "172042a1ca25db884c7c3d43b0a10e59393faff0",
       "matches_head": true,
-      "worktree_sha256": "3f3ee48c9d0298d243a93cf4e5c3bb350208760cd61003bf919697e3eecfcc4a"
+      "worktree_sha256": "19623da6d5cf4f9b64ca059c9a1f94beba9439d14b60b2ddda3f4653bd6879b7"
     },
     "spec/vectors/policy.json": {
-      "head_blob_oid": "21d1547e6d0c8641e57b00c2f9515bbac2b37ad3",
+      "head_blob_oid": "7ecd951ae3b901b3c9a3269649c0da465a24706c",
       "matches_head": true,
-      "worktree_sha256": "c24da0afb5c93ee14b26c206ee9c43a783d9b35cf5891c0e8ab5eed9853a541f"
+      "worktree_sha256": "4f95c11765370b58b0af1ee3f281f8c7a2f79d1daa51d549151d78baae797e26"
     },
     "spec/vectors/stream.json": {
-      "head_blob_oid": "550c61e8a63bf612271090d2dee14c2055ac45b7",
+      "head_blob_oid": "82e2d2c86c76665cf55d3685639971f1a0d7c46d",
       "matches_head": true,
-      "worktree_sha256": "906a84486c5ca4785b044bce11e10278989f0699daba646b54a1b0e15109f808"
+      "worktree_sha256": "294ddb772ada73485f2e40c73099e93829856354312587e4a9cafa8ddf88d440"
     },
     "spec/vectors/toolcall.json": {
-      "head_blob_oid": "d546f57cf9a990582edae6df84fe6f616690604c",
+      "head_blob_oid": "98ef0e4fb2dc33c019982f4ec414b84f6875483a",
       "matches_head": true,
-      "worktree_sha256": "1469c0190676f12686236b38980183a0825d03c9862e2822063e4f0768882b72"
+      "worktree_sha256": "3b03f966d28c99fa15e7ac446704712468c842f51b720081b9efa7d5dc68d1d1"
     }
   },
-  "version": "0.24.0"
+  "version": "0.25.0"
 }
